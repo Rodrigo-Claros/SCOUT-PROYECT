@@ -1,0 +1,97 @@
+{
+  "principal": [
+    {
+      "titulo": "Únete",
+      "href": "/unete",
+      "destacado": true
+    },
+    {
+      "titulo": "Grupos",
+      "href": "/grupos"
+    },
+    {
+      "titulo": "Ramas",
+      "href": "/ramas",
+      "hijos": [
+        {
+          "titulo": "Manada",
+          "href": "/ramas/manada"
+        },
+        {
+          "titulo": "Unidad Scout",
+          "href": "/ramas/scouts"
+        },
+        {
+          "titulo": "Caminantes",
+          "href": "/ramas/caminantes"
+        },
+        {
+          "titulo": "Rovers",
+          "href": "/ramas/rovers"
+        }
+      ]
+    },
+    {
+      "titulo": "Calendario",
+      "href": "/calendario"
+    },
+    {
+      "titulo": "Adultos",
+      "href": "/adultos",
+      "hijos": [
+        {
+          "titulo": "Cursos",
+          "href": "/adultos/cursos"
+        },
+        {
+          "titulo": "Ser dirigente",
+          "href": "/adultos/dirigencia"
+        }
+      ]
+    },
+    {
+      "titulo": "Documentos",
+      "href": "/documentos"
+    },
+    {
+      "titulo": "Nosotros",
+      "href": "/nosotros",
+      "hijos": [
+        {
+          "titulo": "Quiénes somos",
+          "href": "/nosotros"
+        },
+        {
+          "titulo": "Espacio seguro",
+          "href": "/espacio-seguro"
+        },
+        {
+          "titulo": "Transparencia",
+          "href": "/transparencia"
+        },
+        {
+          "titulo": "Programas",
+          "href": "/programas"
+        }
+      ]
+    },
+    {
+      "titulo": "Noticias",
+      "href": "/noticias"
+    },
+    {
+      "titulo": "Contacto",
+      "href": "/contacto"
+    }
+  ],
+  "llamadasAccion": [
+    {
+      "titulo": "Únete",
+      "href": "/unete"
+    },
+    {
+      "titulo": "Busca tu grupo",
+      "href": "/grupos"
+    }
+  ]
+}

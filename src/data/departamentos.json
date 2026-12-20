@@ -1,0 +1,114 @@
+[
+  {
+    "id": "ahuachapan",
+    "nombre": "Ahuachapán",
+    "centro": {
+      "lat": 13.92,
+      "lng": -89.85
+    }
+  },
+  {
+    "id": "santa-ana",
+    "nombre": "Santa Ana",
+    "centro": {
+      "lat": 14.0,
+      "lng": -89.56
+    }
+  },
+  {
+    "id": "sonsonate",
+    "nombre": "Sonsonate",
+    "centro": {
+      "lat": 13.72,
+      "lng": -89.72
+    }
+  },
+  {
+    "id": "la-libertad",
+    "nombre": "La Libertad",
+    "centro": {
+      "lat": 13.67,
+      "lng": -89.28
+    }
+  },
+  {
+    "id": "san-salvador",
+    "nombre": "San Salvador",
+    "centro": {
+      "lat": 13.7,
+      "lng": -89.2
+    }
+  },
+  {
+    "id": "cuscatlan",
+    "nombre": "Cuscatlán",
+    "centro": {
+      "lat": 13.87,
+      "lng": -89.05
+    }
+  },
+  {
+    "id": "la-paz",
+    "nombre": "La Paz",
+    "centro": {
+      "lat": 13.5,
+      "lng": -88.95
+    }
+  },
+  {
+    "id": "usulutan",
+    "nombre": "Usulután",
+    "centro": {
+      "lat": 13.35,
+      "lng": -88.45
+    }
+  },
+  {
+    "id": "san-miguel",
+    "nombre": "San Miguel",
+    "centro": {
+      "lat": 13.48,
+      "lng": -88.18
+    }
+  },
+  {
+    "id": "la-union",
+    "nombre": "La Unión",
+    "centro": {
+      "lat": 13.34,
+      "lng": -87.85
+    }
+  },
+  {
+    "id": "chalatenango",
+    "nombre": "Chalatenango",
+    "centro": {
+      "lat": 14.04,
+      "lng": -88.94
+    }
+  },
+  {
+    "id": "cabanas",
+    "nombre": "Cabañas",
+    "centro": {
+      "lat": 13.86,
+      "lng": -88.74
+    }
+  },
+  {
+    "id": "san-vicente",
+    "nombre": "San Vicente",
+    "centro": {
+      "lat": 13.64,
+      "lng": -88.78
+    }
+  },
+  {
+    "id": "morazan",
+    "nombre": "Morazán",
+    "centro": {
+      "lat": 13.77,
+      "lng": -88.13
+    }
+  }
+]

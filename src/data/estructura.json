@@ -1,0 +1,106 @@
+{
+  "_fuente": "Memoria de Labores 2025 (págs. 17 y 55-61)",
+  "provincias": [
+    {
+      "id": "san-salvador",
+      "nombre": "San Salvador"
+    },
+    {
+      "id": "central",
+      "nombre": "Central"
+    },
+    {
+      "id": "occidente",
+      "nombre": "Occidente"
+    },
+    {
+      "id": "oriente",
+      "nombre": "Oriente"
+    },
+    {
+      "id": "paracentral",
+      "nombre": "Paracentral",
+      "nota": "Provincia no indicada en la Memoria 2025; confirmar."
+    }
+  ],
+  "distritos": [
+    {
+      "id": "lady-olave",
+      "nombre": "Lady Olave",
+      "provinciaId": "san-salvador",
+      "comisionado": "Saúl Ramírez"
+    },
+    {
+      "id": "baden-powell",
+      "nombre": "Baden Powell",
+      "provinciaId": "san-salvador",
+      "comisionado": "Jesús Garay"
+    },
+    {
+      "id": "unificado",
+      "nombre": "Distrito Unificado",
+      "provinciaId": "san-salvador",
+      "comisionado": "Dennis Nochez"
+    },
+    {
+      "id": "mafeking",
+      "nombre": "Mafeking",
+      "provinciaId": "san-salvador",
+      "comisionado": "Douglas Figueroa"
+    },
+    {
+      "id": "torogoz",
+      "nombre": "Torogoz",
+      "provinciaId": "san-salvador",
+      "comisionado": "Douglas Figueroa"
+    },
+    {
+      "id": "atilio-monico",
+      "nombre": "Atilio Mónico",
+      "provinciaId": "central",
+      "comisionado": "Max Romero"
+    },
+    {
+      "id": "ahuachapan",
+      "nombre": "Ahuachapán",
+      "provinciaId": "occidente",
+      "comisionado": "Salvador Orellana"
+    },
+    {
+      "id": "santa-ana",
+      "nombre": "Santa Ana",
+      "provinciaId": "occidente",
+      "comisionado": "Vladimir Pérez"
+    },
+    {
+      "id": "sonsonate",
+      "nombre": "Sonsonate",
+      "provinciaId": "occidente",
+      "comisionado": null
+    },
+    {
+      "id": "la-union",
+      "nombre": "La Unión",
+      "provinciaId": "oriente",
+      "comisionado": null
+    },
+    {
+      "id": "san-miguel",
+      "nombre": "San Miguel",
+      "provinciaId": "oriente",
+      "comisionado": null
+    },
+    {
+      "id": "usulutan",
+      "nombre": "Usulután",
+      "provinciaId": "oriente",
+      "comisionado": null
+    },
+    {
+      "id": "paracentral",
+      "nombre": "Paracentral",
+      "provinciaId": "paracentral",
+      "comisionado": "Hugo Alvarado"
+    }
+  ]
+}

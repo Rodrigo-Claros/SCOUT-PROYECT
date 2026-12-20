@@ -1,0 +1,15 @@
+[
+  { "id": "inscripciones", "nombre": "Inscripciones", "publico": ["familias", "grupos"] },
+  { "id": "programa-jovenes", "nombre": "Programa de Jóvenes", "publico": ["dirigentes"] },
+  { "id": "formacion-adultos", "nombre": "Formación de adultos", "publico": ["dirigentes"] },
+  { "id": "seguridad-y-salidas", "nombre": "Seguridad y salidas", "publico": ["dirigentes", "familias"] },
+  { "id": "uniforme-y-marca", "nombre": "Uniforme y marca", "publico": ["todos"] },
+  { "id": "reconocimientos", "nombre": "Condecoraciones", "publico": ["dirigentes"] },
+  { "id": "calendario", "nombre": "Calendario", "publico": ["todos"] },
+  { "id": "transparencia", "nombre": "Transparencia", "publico": ["todos", "aliados"] },
+  { "id": "planeacion", "nombre": "Planeación y estructura", "publico": ["dirigentes", "aliados"] },
+  { "id": "programas-mundiales", "nombre": "Programas mundiales", "publico": ["dirigentes", "jovenes"] },
+  { "id": "politicas", "nombre": "Políticas", "publico": ["todos"] },
+  { "id": "comunicados", "nombre": "Comunicados y convocatorias", "publico": ["grupos"] },
+  { "id": "eventos-historicos", "nombre": "Archivo de eventos", "publico": ["todos"] }
+]

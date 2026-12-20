@@ -1,0 +1,52 @@
+[
+  {
+    "id": "adultos",
+    "nombre": "Adultos en el Movimiento Scout",
+    "color": "#3d1a9e"
+  },
+  {
+    "id": "nacional",
+    "nombre": "Nacionales",
+    "color": "#b39ddb"
+  },
+  {
+    "id": "red-jovenes",
+    "nombre": "Red Nacional de Jóvenes",
+    "color": "#f58220"
+  },
+  {
+    "id": "mundo-mejor",
+    "nombre": "Mundo Mejor",
+    "color": "#e8eaf6"
+  },
+  {
+    "id": "manada",
+    "nombre": "Manada",
+    "color": "#f2b705"
+  },
+  {
+    "id": "scouts",
+    "nombre": "Scouts",
+    "color": "#1fa64a"
+  },
+  {
+    "id": "caminantes",
+    "nombre": "Caminantes",
+    "color": "#4fb3e8"
+  },
+  {
+    "id": "rovers",
+    "nombre": "Rovers",
+    "color": "#e0302b"
+  },
+  {
+    "id": "todas",
+    "nombre": "Todas las ramas",
+    "color": "#7a4fd1"
+  },
+  {
+    "id": "internacional",
+    "nombre": "Internacional",
+    "color": "#0b4f8a"
+  }
+]

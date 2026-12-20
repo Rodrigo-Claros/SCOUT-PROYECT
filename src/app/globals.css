@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-scout: #4b12a3;
+  --color-scout-oscuro: #350c75;
+  --color-scout-claro: #f3eefb;
+  --color-tinta: #1a1a1a;
+  --color-gris: #4a4a55;
+  --font-titulo: var(--font-montserrat);
+  --font-sans: var(--font-source-sans);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #ffffff;
+  color: var(--color-tinta);
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid #4b12a3;
+  outline-offset: 2px;
+}
+
+/* Botones y controles: mínimo 44 px de alto (accesibilidad táctil). */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.625rem 1.25rem;
+  border-radius: 9999px;
+  font-family: var(--font-montserrat), system-ui, sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  transition: background-color 150ms, color 150ms, box-shadow 150ms;
+}
+
+@utility contenedor {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 72rem;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+}
+
+/* Leaflet: que el mapa no quede por encima del menú móvil. */
+.leaflet-container {
+  z-index: 0;
+  font-family: var(--font-source-sans), system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

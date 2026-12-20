@@ -1,0 +1,137 @@
+{
+  "nombre": "Asociación de Scouts de El Salvador",
+  "siglas": "ASES",
+  "nombreCorto": "Scouts de El Salvador",
+  "lema": "Siempre listos para servir",
+  "sitioActual": "https://www.scouts.org.sv",
+  "contacto": {
+    "direccion": "Avenida Baden Powell #281, San Salvador",
+    "telefono": "+503 2525-3951",
+    "whatsapp": null,
+    "horarioAtencion": null,
+    "correos": [
+      {
+        "area": "Oficina Scout Nacional",
+        "email": "osn@scouts.org.sv"
+      },
+      {
+        "area": "Dirección de Métodos Educativos",
+        "email": "direccion.metodoseducativos@scouts.org.sv"
+      },
+      {
+        "area": "Programa Mundo Mejor",
+        "email": "mundo.mejor@scouts.org.sv"
+      },
+      {
+        "area": "Earth Tribe",
+        "email": "earth.tribe@scouts.org.sv"
+      }
+    ],
+    "mapa": null
+  },
+  "redes": [
+    {
+      "red": "facebook",
+      "url": "https://www.facebook.com/ScoutsSV"
+    },
+    {
+      "red": "instagram",
+      "url": "https://www.instagram.com/scoutssv/"
+    },
+    {
+      "red": "x",
+      "url": "https://twitter.com/ScoutsSv"
+    }
+  ],
+  "pagos": {
+    "banco": "Banco Promerica",
+    "tipoCuenta": "Cuenta corriente",
+    "numeroCuenta": "10000017008164",
+    "titular": "Asociación de Scouts de El Salvador",
+    "nota": "Publicado en la página Cursos UScout del sitio actual."
+  },
+  "quienesSomos": "Somos un movimiento de jóvenes y adultos comprometidos en forma libre y voluntaria a nivel mundial, que apoya a la educación no formal, complementaria de la familia y escuela, que procura el desarrollo integral y la educación permanente de las y los jóvenes.",
+  "mision": "Contribuir a la educación de los jóvenes, a través de un sistema de valores basado en la Promesa y Ley Scout, para ayudar a construir un mundo mejor donde las personas se auto-realizan como individuos y juegan un papel constructivo en la sociedad.",
+  "vision": {
+    "texto": null,
+    "textoAnterior": "Para el año 2023 el Movimiento Scout será el movimiento educativo juvenil líder en el mundo, permitiendo que 100 millones de personas se conviertan en ciudadanos activos…",
+    "nota": "La visión publicada venció en 2023. Reemplazar por la del Plan Quinquenal 2025."
+  },
+  "promesa": "Prometo hacer cuanto de mí dependa para amar a Dios, servir a mi país, trabajar por la paz y vivir la Ley Scout.",
+  "leyScout": [
+    {
+      "n": 1,
+      "titulo": "Es una persona digna de confianza",
+      "texto": "Cifra su honor en ser digno de confianza."
+    },
+    {
+      "n": 2,
+      "titulo": "Es leal",
+      "texto": "Es leal para con Dios, su patria, sus padres, jefes y subordinados."
+    },
+    {
+      "n": 3,
+      "titulo": "Sirve a los demás",
+      "texto": "Es útil y ayuda a los demás sin esperar recompensa."
+    },
+    {
+      "n": 4,
+      "titulo": "Comparte con todos",
+      "texto": "Es amigo de todos y hermano de todo scout sin distinción de credo, raza, nacionalidad o clase social."
+    },
+    {
+      "n": 5,
+      "titulo": "Es amable",
+      "texto": "Es cortés y caballeroso."
+    },
+    {
+      "n": 6,
+      "titulo": "Cuida la vida y la naturaleza",
+      "texto": "Ve en la vida y en la naturaleza la obra de Dios. Por eso la conserva y protege."
+    },
+    {
+      "n": 7,
+      "titulo": "Se organiza y no hace nada a medias",
+      "texto": "Obedece sin replicar y hace las cosas en orden y completas."
+    },
+    {
+      "n": 8,
+      "titulo": "Enfrenta la vida con alegría",
+      "texto": "Sonríe y canta en sus dificultades."
+    },
+    {
+      "n": 9,
+      "titulo": "Cuida las cosas y valora el trabajo",
+      "texto": "Es económico, trabajador y cuidadoso del bien ajeno."
+    },
+    {
+      "n": 10,
+      "titulo": "Es limpio y sano",
+      "texto": "Es puro en pensamientos, palabras y acciones."
+    }
+  ],
+  "simbolos": {
+    "marcaNacional": "Marca Scout Nacional (2022), sustituye a la cinta nacional del torogoz",
+    "simboloNacional": "Cruz de Santiago"
+  },
+  "politicas": [
+    "A Salvo del Peligro (Safe from Harm) — aprobada 2025",
+    "Relaciones Públicas y Comunicaciones — aprobada 2025",
+    "Medios y Comunicaciones — 2022",
+    "Participación Juvenil"
+  ],
+  "alianzas": [
+    {
+      "nombre": "Fe y Alegría",
+      "desde": "2022-04-07",
+      "descripcion": "Carta de entendimiento para cooperación educativa, voluntariado y difusión."
+    }
+  ],
+  "plataformas": [
+    {
+      "nombre": "SIScout",
+      "descripcion": "Sistema Integral Scout: plataforma para inscripciones y procesos administrativos.",
+      "url": null
+    }
+  ]
+}

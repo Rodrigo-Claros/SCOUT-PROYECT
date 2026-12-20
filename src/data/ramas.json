@@ -1,0 +1,73 @@
+[
+  {
+    "id": "manada",
+    "nombre": "Manada",
+    "miembros": "Lobatos y lobeznas",
+    "edadMin": 7,
+    "edadMax": 11,
+    "edadConfirmada": false,
+    "color": "#f2b705",
+    "marcoSimbolico": "El Libro de la Selva (Rudyard Kipling)",
+    "lema": null,
+    "resumen": "La «familia feliz» donde niñas y niños de 7 a 11 años viven sus aventuras inspiradas en el Libro de la Selva.",
+    "descripcion": "Unidad compuesta por lobatos, lobeznas y sus dirigentes. Toda la vida de la Manada se ambienta en la novela de Kipling: Akela es la jefa o jefe de la Manada, y Baloo, Bagheera, Kaa, Hathi y otros personajes son representados por los scouters.",
+    "evento": "Rally Nacional de Manadas",
+    "urlActual": "https://www.scouts.org.sv/manada-2/",
+    "nota": "El sitio indica 8–11 y también 7–11 años."
+  },
+  {
+    "id": "scouts",
+    "nombre": "Unidad Scout",
+    "miembros": "Scouts",
+    "edadMin": 11,
+    "edadMax": 15,
+    "edadConfirmada": true,
+    "color": "#1fa64a",
+    "marcoSimbolico": "La exploración y la vida en patrulla",
+    "lema": null,
+    "resumen": "Adolescentes de 11 a 15 años que exploran, acampan y aprenden a liderar en patrullas.",
+    "descripcion": "Se organiza en patrullas, donde cada joven asume un rol: guía, subguía, secretario, cocinero, enfermero o tesorero. Sus objetivos son el gusto por explorar, la apropiación de un territorio y la pertenencia a un grupo de amigos.",
+    "roles": [
+      "Guía",
+      "Subguía",
+      "Secretario",
+      "Cocinero",
+      "Enfermero",
+      "Tesorero"
+    ],
+    "evento": "Philia Nacional, CANAPA",
+    "urlActual": "https://www.scouts.org.sv/unidad-scout/"
+  },
+  {
+    "id": "caminantes",
+    "nombre": "Caminantes",
+    "miembros": "Caminantes",
+    "edadMin": 15,
+    "edadMax": 17,
+    "edadConfirmada": false,
+    "color": "#4fb3e8",
+    "marcoSimbolico": "El desafío de vivir mi propia aventura",
+    "lema": null,
+    "resumen": "Jóvenes que toman decisiones, desarrollan proyectos grandes y sirven a su comunidad.",
+    "descripcion": "Rama para adolescentes y jóvenes en la que el scout asume un rol más importante: saber tomar decisiones. Se apoya en tres dinamismos: Desafío (enfrentar la realidad), Vivir (ser actor y no espectador) y La propia aventura (posibilidad de probar).",
+    "evento": "Katún de Caminantes, AKBAL",
+    "urlActual": "https://www.scouts.org.sv/caminantes-2/",
+    "nota": "El sitio no indica edades; 15–17 es una suposición."
+  },
+  {
+    "id": "rovers",
+    "nombre": "Rovers",
+    "miembros": "Rovers (Clan)",
+    "edadMin": 17,
+    "edadMax": 21,
+    "edadConfirmada": false,
+    "color": "#e0302b",
+    "marcoSimbolico": "Proyecto de vida y servicio",
+    "lema": null,
+    "resumen": "Jóvenes de 17 a 21 años que construyen su proyecto de vida a través del servicio.",
+    "descripcion": "El Rover forma parte de una Comunidad Rover o Clan, gobernada por la Asamblea Rover. El programa pone el acento en actuar de forma autónoma y responsable, en la participación solidaria en el mundo adulto y en un proyecto de vida.",
+    "evento": "Rover Moot Nacional, Rover Match Nacional",
+    "urlActual": "https://www.scouts.org.sv/rovers-2/",
+    "nota": "Una noticia de 2016 dice 18–21 años."
+  }
+]

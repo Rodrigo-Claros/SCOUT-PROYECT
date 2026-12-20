@@ -1,0 +1,43 @@
+[
+  {
+    "pregunta": "¿Desde qué edad puede entrar mi hija o hijo?",
+    "respuesta": "Desde los 7 años, en la Manada. Cada rama agrupa una etapa: Manada, Unidad Scout, Caminantes y Rovers.",
+    "categoria": "unete"
+  },
+  {
+    "pregunta": "¿Dónde hay un grupo cerca de mí?",
+    "respuesta": "Busca en el directorio de grupos por departamento. Hay 49 grupos en 13 distritos.",
+    "categoria": "unete"
+  },
+  {
+    "pregunta": "¿Cuándo se reúnen los grupos?",
+    "respuesta": "La mayoría los sábados de 2:00 a 5:00 p. m.; algunos los domingos de 9:00 a. m. a 12:00 m. Confirma con el grupo.",
+    "categoria": "unete"
+  },
+  {
+    "pregunta": "¿Cuándo son las inscripciones?",
+    "respuesta": "El período ordinario va de finales de enero a finales de marzo, con un período extraordinario desde abril. El cierre anual es a mediados de diciembre.",
+    "categoria": "unete"
+  },
+  {
+    "pregunta": "¿Cuánto cuesta?",
+    "respuesta": null,
+    "categoria": "unete",
+    "nota": "Dato pendiente: pedir costos de inscripción y uniforme."
+  },
+  {
+    "pregunta": "¿Cómo protegen a los niños?",
+    "respuesta": "Todos los adultos deben aprobar los cursos A Salvo del Peligro, Ley Crecer Juntos y el nivel introductorio. La asociación tiene una política A Salvo del Peligro aprobada en 2025.",
+    "categoria": "seguridad"
+  },
+  {
+    "pregunta": "Soy adulto, ¿cómo puedo ser dirigente?",
+    "respuesta": "Contacta a un grupo, inscríbete y completa los cursos Ley Crecer Juntos e Introductorio IM. Luego sigue la ruta de formación del MEAM.",
+    "categoria": "adultos"
+  },
+  {
+    "pregunta": "¿Cómo pago un curso?",
+    "respuesta": "Haz un depósito o transferencia a la cuenta corriente de Banco Promerica de la asociación y luego llena el formulario de inscripción del curso.",
+    "categoria": "adultos"
+  }
+]

@@ -1,0 +1,855 @@
+[
+  {
+    "id": "grupo-1",
+    "numero": 1,
+    "nombre": "Los Intrépidos",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Escuela Americana, col. San Benito",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-2",
+    "numero": 2,
+    "nombre": "Santa Cecilia",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Parque col. San Antonio",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-3",
+    "numero": 3,
+    "nombre": "Javier",
+    "distritoId": "baden-powell",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Externado San José",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-4",
+    "numero": 4,
+    "nombre": "Los Montañeses",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Parque El Talapo, col. Altamira",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-5",
+    "numero": 5,
+    "nombre": "Titanes",
+    "distritoId": "unificado",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Alameda Juan Pablo II / 5ª Av.",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-7",
+    "numero": 7,
+    "nombre": "Ricaldone",
+    "distritoId": "baden-powell",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Instituto Técnico Ricaldone",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-8",
+    "numero": 8,
+    "nombre": "La Merced",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Parque Bicentenario (anfiteatro)",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-10",
+    "numero": 10,
+    "nombre": "Enrico Massi",
+    "distritoId": "mafeking",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Centro Escolar Prof. Emilio Urrutia",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-12",
+    "numero": 12,
+    "nombre": "Los Conacastecos",
+    "distritoId": "torogoz",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Polideportivo España",
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-14",
+    "numero": 14,
+    "nombre": "Roland Phillips",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Parque col. Jardines de La Libertad",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-15",
+    "numero": 15,
+    "nombre": null,
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Santa Teresa de Jesús",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-16",
+    "numero": 16,
+    "nombre": "Los Pandas",
+    "distritoId": "unificado",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Avenida Baden Powell #281 (Oficina Scout Nacional)",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-19",
+    "numero": 19,
+    "nombre": "P. Salomón Álvarez",
+    "distritoId": "santa-ana",
+    "departamentoId": "santa-ana",
+    "lugarReunion": "Iglesia Nuestra Señora de Lourdes",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-20",
+    "numero": 20,
+    "nombre": "Don Quijote",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Parque El Cafetalón, Santa Tecla",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-21",
+    "numero": 21,
+    "nombre": "Águilas de San Carlos",
+    "distritoId": "baden-powell",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Cuartel General San Carlos",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-22",
+    "numero": 22,
+    "nombre": "Brownsea",
+    "distritoId": "mafeking",
+    "departamentoId": "san-salvador",
+    "lugarReunion": null,
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-23",
+    "numero": 23,
+    "nombre": "Robert Baden Powell",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Parque de la Familia Tecleña",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-24",
+    "numero": 24,
+    "nombre": "Chortis",
+    "distritoId": "santa-ana",
+    "departamentoId": "santa-ana",
+    "lugarReunion": "FUSALMO",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-29",
+    "numero": 29,
+    "nombre": "Nuestra Señora de Fátima",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Escuela Militar",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-31",
+    "numero": 31,
+    "nombre": "Santo Domingo Savio",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Colegio Santa Cecilia",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-32",
+    "numero": 32,
+    "nombre": null,
+    "distritoId": "paracentral",
+    "departamentoId": "cuscatlan",
+    "lugarReunion": null,
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-33",
+    "numero": 33,
+    "nombre": "Lencas",
+    "distritoId": "san-miguel",
+    "departamentoId": "san-miguel",
+    "lugarReunion": "3ª Brigada de Infantería, San Miguel",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-38",
+    "numero": 38,
+    "nombre": null,
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Zaragoza, Nuevo Cuscatlán",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-43",
+    "numero": 43,
+    "nombre": "Unión Chorotegas",
+    "distritoId": "la-union",
+    "departamentoId": "la-union",
+    "lugarReunion": "Base Naval, La Unión",
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-44",
+    "numero": 44,
+    "nombre": "Hunab-Ku",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Parque Bicentenario (planada)",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-46",
+    "numero": 46,
+    "nombre": "Cuscatlán",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Campos Verdes 2",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-47",
+    "numero": 47,
+    "nombre": "Nazareth",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Parque Las Araucarias",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-49",
+    "numero": 49,
+    "nombre": "Defensores de Gilwell",
+    "distritoId": "mafeking",
+    "departamentoId": "san-salvador",
+    "lugarReunion": null,
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-50",
+    "numero": 50,
+    "nombre": "El Ángel",
+    "distritoId": "sonsonate",
+    "departamentoId": "sonsonate",
+    "lugarReunion": "Destacamento Militar #6",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-51",
+    "numero": 51,
+    "nombre": "Huellas de Cuscatlán",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Parque Cuscatlán, San Salvador",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-53",
+    "numero": 53,
+    "nombre": null,
+    "distritoId": "san-miguel",
+    "departamentoId": "san-miguel",
+    "lugarReunion": "Parque Charlaix, San Miguel",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-60",
+    "numero": 60,
+    "nombre": "San Rafael",
+    "distritoId": "santa-ana",
+    "departamentoId": "santa-ana",
+    "lugarReunion": "Centro Recreativo Sihuatehuacán",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-63",
+    "numero": 63,
+    "nombre": "Oxelotlán",
+    "distritoId": "usulutan",
+    "departamentoId": "usulutan",
+    "lugarReunion": "INDES, Chinameca",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-64",
+    "numero": 64,
+    "nombre": "San Antonio",
+    "distritoId": "torogoz",
+    "departamentoId": "san-salvador",
+    "lugarReunion": null,
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-72",
+    "numero": 72,
+    "nombre": "Ágape",
+    "distritoId": "sonsonate",
+    "departamentoId": "sonsonate",
+    "lugarReunion": "Asociación Ágape de El Salvador",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-78",
+    "numero": 78,
+    "nombre": "San Antonio",
+    "distritoId": "santa-ana",
+    "departamentoId": "santa-ana",
+    "lugarReunion": "Estadio Óscar Quiteño",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-79",
+    "numero": 79,
+    "nombre": "Los Ausoles",
+    "distritoId": "ahuachapan",
+    "departamentoId": "ahuachapan",
+    "lugarReunion": "Destacamento Militar #7",
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-80",
+    "numero": 80,
+    "nombre": "El Pacayal",
+    "distritoId": "usulutan",
+    "departamentoId": "usulutan",
+    "lugarReunion": "C.E. Alberto Sánchez",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-83",
+    "numero": 83,
+    "nombre": "San José CCC",
+    "distritoId": "baden-powell",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Colegio Cristóbal Colón",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-85",
+    "numero": 85,
+    "nombre": "Águilas de Acero",
+    "distritoId": "torogoz",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Fuerza Aérea, Ilopango",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-90",
+    "numero": 90,
+    "nombre": "Guerreros de Cuscatlán",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Parque Saburo Hirao",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-93",
+    "numero": 93,
+    "nombre": "Legendarios de Camelot",
+    "distritoId": "baden-powell",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Complejo Deportivo Katya Miranda",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-97",
+    "numero": 97,
+    "nombre": "Tazumal",
+    "distritoId": "ahuachapan",
+    "departamentoId": "ahuachapan",
+    "lugarReunion": "C.E. Católico María Auxiliadora",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-108",
+    "numero": 108,
+    "nombre": "La Merced",
+    "distritoId": "atilio-monico",
+    "departamentoId": "la-libertad",
+    "lugarReunion": "Parroquia El Calvario / Las Colinas",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-110",
+    "numero": 110,
+    "nombre": "Zulúes",
+    "distritoId": "torogoz",
+    "departamentoId": "san-salvador",
+    "lugarReunion": null,
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-116",
+    "numero": 116,
+    "nombre": "Baden Powell",
+    "distritoId": "paracentral",
+    "departamentoId": "la-paz",
+    "lugarReunion": "Parque La Alameda",
+    "horario": null,
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-130",
+    "numero": 130,
+    "nombre": "San José",
+    "distritoId": "torogoz",
+    "departamentoId": "san-salvador",
+    "lugarReunion": null,
+    "horario": {
+      "dia": "domingo",
+      "inicio": "09:00",
+      "fin": "12:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-143",
+    "numero": 143,
+    "nombre": "San Jorge",
+    "distritoId": "santa-ana",
+    "departamentoId": "santa-ana",
+    "lugarReunion": "Casa Comunal Santa Julia / INDES",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  },
+  {
+    "id": "grupo-400",
+    "numero": 400,
+    "nombre": "San Jorge",
+    "distritoId": "lady-olave",
+    "departamentoId": "san-salvador",
+    "lugarReunion": "Cuerpo de Bomberos, San Salvador",
+    "horario": {
+      "dia": "sabado",
+      "inicio": "14:00",
+      "fin": "17:00",
+      "fuente": "Memoria 2021-2022",
+      "confirmado": false
+    },
+    "coordenadas": null,
+    "ramas": [],
+    "contacto": null,
+    "activo": true
+  }
+]

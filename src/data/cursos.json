@@ -1,0 +1,93 @@
+[
+  {
+    "id": "ley-crecer-juntos",
+    "nombre": "Ley Crecer Juntos aplicada al escultismo",
+    "nivel": null,
+    "modalidad": "virtual",
+    "obligatorio": true,
+    "otorga": null,
+    "requisitos": [],
+    "participantes2025": 135
+  },
+  {
+    "id": "a-salvo-del-peligro",
+    "nombre": "A Salvo del Peligro (Safe from Harm)",
+    "nivel": null,
+    "modalidad": "virtual",
+    "obligatorio": true,
+    "otorga": "Diploma de la Oficina Scout Interamericana",
+    "requisitos": [],
+    "participantes2025": null
+  },
+  {
+    "id": "introductorio",
+    "nombre": "Curso Nivel Introductorio para IM",
+    "nivel": 1,
+    "modalidad": "virtual",
+    "obligatorio": true,
+    "otorga": null,
+    "requisitos": [],
+    "participantes2025": 11
+  },
+  {
+    "id": "basico",
+    "nombre": "Curso Nivel Básico para IM",
+    "nivel": 2,
+    "modalidad": "virtual",
+    "obligatorio": false,
+    "otorga": null,
+    "requisitos": [
+      "Constancia de aprobación del curso introductorio"
+    ],
+    "participantes2025": 60
+  },
+  {
+    "id": "intermedio",
+    "nombre": "Curso Intermedio",
+    "nivel": 3,
+    "modalidad": "virtual",
+    "obligatorio": false,
+    "otorga": "Nudo de Gilwell",
+    "requisitos": [
+      "Curso básico aprobado"
+    ],
+    "participantes2025": 58
+  },
+  {
+    "id": "avanzado",
+    "nombre": "Curso Avanzado",
+    "nivel": 4,
+    "modalidad": "presencial",
+    "obligatorio": false,
+    "otorga": null,
+    "requisitos": [
+      "Curso intermedio aprobado"
+    ],
+    "participantes2025": 74
+  },
+  {
+    "id": "aplicativo",
+    "nombre": "Nivel Aplicativo",
+    "nivel": 5,
+    "modalidad": null,
+    "obligatorio": false,
+    "otorga": "Insignia de Madera",
+    "requisitos": [
+      "Curso avanzado aprobado",
+      "Seguimiento con Asesor Personal de Formación (APF)"
+    ],
+    "participantes2025": null
+  },
+  {
+    "id": "actualizacion-im",
+    "nombre": "Curso de Actualización de IM",
+    "nivel": null,
+    "modalidad": "virtual",
+    "obligatorio": false,
+    "otorga": null,
+    "requisitos": [
+      "Certificado válido desde 2014"
+    ],
+    "participantes2025": null
+  }
+]

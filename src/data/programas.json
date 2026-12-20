@@ -1,0 +1,32 @@
+[
+  {
+    "id": "earth-tribe",
+    "nombre": "Earth Tribe",
+    "descripcion": "Camino educativo por el medio ambiente. Desafíos: Champions for Nature, Scouts Go Solar y Plastic Tide Turners.",
+    "contacto": "earth.tribe@scouts.org.sv"
+  },
+  {
+    "id": "scouts-del-mundo",
+    "nombre": "Scouts del Mundo",
+    "descripcion": "Programa para jóvenes de 18 a 26 años: descubrimiento y servicio voluntario.",
+    "contacto": "mundo.mejor@scouts.org.sv"
+  },
+  {
+    "id": "mensajeros-de-la-paz",
+    "nombre": "Mensajeros de la Paz",
+    "descripcion": "Iniciativa mundial de servicio comunitario y construcción de paz.",
+    "contacto": "mundo.mejor@scouts.org.sv"
+  },
+  {
+    "id": "dia-buenas-acciones",
+    "nombre": "Día de las Buenas Acciones",
+    "descripcion": "Jornada interamericana de servicio que se celebra en marzo.",
+    "contacto": "mundo.mejor@scouts.org.sv"
+  },
+  {
+    "id": "red-nacional-jovenes",
+    "nombre": "Red Nacional de Jóvenes",
+    "descripcion": "Espacio de participación y protagonismo juvenil; organiza el Foro Nacional de Jóvenes.",
+    "contacto": null
+  }
+]
