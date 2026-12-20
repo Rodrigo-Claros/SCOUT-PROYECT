@@ -1,0 +1,217 @@
+{
+  "caminantes-busqueda": {
+    "src": "/insignias/caminantes-busqueda.png",
+    "ancho": 169,
+    "alto": 183
+  },
+  "caminantes-desafio": {
+    "src": "/insignias/caminantes-desafio.png",
+    "ancho": 164,
+    "alto": 176
+  },
+  "caminantes-encuentro": {
+    "src": "/insignias/caminantes-encuentro.png",
+    "ancho": 188,
+    "alto": 197
+  },
+  "caminantes-ix-balam": {
+    "src": "/insignias/caminantes-ix-balam.png",
+    "ancho": 279,
+    "alto": 279
+  },
+  "charretera": {
+    "src": "/insignias/charretera.png",
+    "ancho": 133,
+    "alto": 299
+  },
+  "compromiso-caminantes": {
+    "src": "/insignias/compromiso-caminantes.png",
+    "ancho": 240,
+    "alto": 240
+  },
+  "compromiso-manada": {
+    "src": "/insignias/compromiso-manada.png",
+    "ancho": 200,
+    "alto": 200
+  },
+  "compromiso-rovers": {
+    "src": "/insignias/compromiso-rovers.png",
+    "ancho": 240,
+    "alto": 240
+  },
+  "compromiso-scouts": {
+    "src": "/insignias/compromiso-scouts.png",
+    "ancho": 240,
+    "alto": 240
+  },
+  "cruz-santiago": {
+    "src": "/insignias/cruz-santiago.png",
+    "ancho": 247,
+    "alto": 320
+  },
+  "departamento": {
+    "src": "/insignias/departamento.png",
+    "ancho": 320,
+    "alto": 171
+  },
+  "earth-tribe": {
+    "src": "/insignias/earth-tribe.png",
+    "ancho": 320,
+    "alto": 319
+  },
+  "especialidad-scouts": {
+    "src": "/insignias/especialidad-scouts.png",
+    "ancho": 132,
+    "alto": 133
+  },
+  "especialidades-manada": {
+    "src": "/insignias/especialidades-manada.png",
+    "ancho": 119,
+    "alto": 120
+  },
+  "etica": {
+    "src": "/insignias/etica.png",
+    "ancho": 320,
+    "alto": 170
+  },
+  "flor-de-lis": {
+    "src": "/insignias/flor-de-lis.png",
+    "ancho": 320,
+    "alto": 320
+  },
+  "manada-cazador": {
+    "src": "/insignias/manada-cazador.png",
+    "ancho": 145,
+    "alto": 143
+  },
+  "manada-pata-tierna": {
+    "src": "/insignias/manada-pata-tierna.png",
+    "ancho": 147,
+    "alto": 146
+  },
+  "manada-rastreador": {
+    "src": "/insignias/manada-rastreador.png",
+    "ancho": 146,
+    "alto": 144
+  },
+  "manada-saltador": {
+    "src": "/insignias/manada-saltador.png",
+    "ancho": 147,
+    "alto": 143
+  },
+  "marca-nacional": {
+    "src": "/insignias/marca-nacional.png",
+    "ancho": 480,
+    "alto": 180
+  },
+  "matricula": {
+    "src": "/insignias/matricula.png",
+    "ancho": 320,
+    "alto": 102
+  },
+  "rango-caminantes": {
+    "src": "/insignias/rango-caminantes.png",
+    "ancho": 268,
+    "alto": 288
+  },
+  "rango-manada": {
+    "src": "/insignias/rango-manada.png",
+    "ancho": 268,
+    "alto": 291
+  },
+  "rango-rovers": {
+    "src": "/insignias/rango-rovers.png",
+    "ancho": 268,
+    "alto": 286
+  },
+  "rango-scouts": {
+    "src": "/insignias/rango-scouts.png",
+    "ancho": 268,
+    "alto": 288
+  },
+  "rango-seisenero": {
+    "src": "/insignias/rango-seisenero.png",
+    "ancho": 138,
+    "alto": 146
+  },
+  "region-interamericana-manga": {
+    "src": "/insignias/region-interamericana-manga.png",
+    "ancho": 151,
+    "alto": 133
+  },
+  "region-interamericana": {
+    "src": "/insignias/region-interamericana.png",
+    "ancho": 308,
+    "alto": 311
+  },
+  "rovers-baden-powell": {
+    "src": "/insignias/rovers-baden-powell.png",
+    "ancho": 289,
+    "alto": 302
+  },
+  "rovers-navegacion": {
+    "src": "/insignias/rovers-navegacion.png",
+    "ancho": 219,
+    "alto": 219
+  },
+  "rovers-retribucion": {
+    "src": "/insignias/rovers-retribucion.png",
+    "ancho": 219,
+    "alto": 219
+  },
+  "rovers-transformacion": {
+    "src": "/insignias/rovers-transformacion.png",
+    "ancho": 219,
+    "alto": 219
+  },
+  "scouts-del-mundo": {
+    "src": "/insignias/scouts-del-mundo.png",
+    "ancho": 320,
+    "alto": 320
+  },
+  "scouts-pista": {
+    "src": "/insignias/scouts-pista.png",
+    "ancho": 178,
+    "alto": 176
+  },
+  "scouts-rumbo": {
+    "src": "/insignias/scouts-rumbo.png",
+    "ancho": 175,
+    "alto": 176
+  },
+  "scouts-senda": {
+    "src": "/insignias/scouts-senda.png",
+    "ancho": 184,
+    "alto": 187
+  },
+  "scouts-travesia": {
+    "src": "/insignias/scouts-travesia.png",
+    "ancho": 188,
+    "alto": 190
+  },
+  "servicio-comunidad": {
+    "src": "/insignias/servicio-comunidad.png",
+    "ancho": 167,
+    "alto": 195
+  },
+  "vaal-amarillo": {
+    "src": "/insignias/vaal-amarillo.png",
+    "ancho": 230,
+    "alto": 207
+  },
+  "vaal-azul": {
+    "src": "/insignias/vaal-azul.png",
+    "ancho": 230,
+    "alto": 208
+  },
+  "vaal-rojo": {
+    "src": "/insignias/vaal-rojo.png",
+    "ancho": 229,
+    "alto": 208
+  },
+  "vaal-verde": {
+    "src": "/insignias/vaal-verde.png",
+    "ancho": 229,
+    "alto": 208
+  }
+}

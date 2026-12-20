@@ -1,124 +1,200 @@
 // Piezas de interfaz compartidas por varias páginas.
 import Link from "next/link";
-import type { CategoriaEvento, Evento, Pregunta, Rama } from "@/types";
-import { formatRango, textoSobre } from "@/lib/formato";
+import type { CategoriaEvento, Curso, Distintivo, Evento, EstadoCurso, Foto as TipoFoto, Pregunta, RamaMenu } from "@/types";
+import { formatRango } from "@/lib/formato";
+import Foto from "./Foto";
+import Insignia from "./Insignia";
 
-export function Cabecera({ titulo, bajada, etiqueta, color = "#4b12a3" }:
-  { titulo: string; bajada?: string; etiqueta?: string; color?: string }) {
-  const texto = textoSobre(color);
+export function Migas({ ruta }: { ruta: { titulo: string; href?: string }[] }) {
   return (
-    <section style={{ backgroundColor: color, color: texto }}>
-      <div className="contenedor py-10 sm:py-14">
-        {etiqueta && <p className="font-titulo text-sm font-bold uppercase tracking-wider opacity-90">{etiqueta}</p>}
-        <h1 className="mt-1 text-3xl font-extrabold sm:text-5xl">{titulo}</h1>
-        {bajada && <p className="mt-3 max-w-2xl text-lg opacity-95">{bajada}</p>}
+    <nav aria-label="Ruta" className="contenedor pt-4">
+      <ol className="flex flex-wrap gap-x-2 text-[0.9375rem] text-gris">
+        {[{ titulo: "Inicio", href: "/" }, ...ruta].map((p, i) => (
+          <li key={p.titulo} className="flex gap-2">
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {p.href
+              ? <Link href={p.href} className="text-scout underline underline-offset-4 hover:text-scout-oscuro">{p.titulo}</Link>
+              : <span aria-current="page">{p.titulo}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+export function Cabecera({ titulo, bajada, etiqueta, ruta }:
+  { titulo: string; bajada?: string; etiqueta: string; ruta?: { titulo: string; href?: string }[] }) {
+  return (
+    <div className="border-b border-borde bg-scout-claro">
+      <Migas ruta={ruta ?? [{ titulo: etiqueta }]} />
+      <div className="contenedor pb-12 pt-8 lg:pb-16 lg:pt-10">
+        <p className="antetitulo">{etiqueta}</p>
+        <h1 className="titulo-pagina mt-3 max-w-[20ch]">{titulo}</h1>
+        {bajada && <p className="mt-5 max-w-[62ch] text-lg lg:text-xl">{bajada}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** Título de sección con antetítulo, bajada y enlace a la derecha. */
+export function TituloSeccion({ etiqueta, titulo, id, bajada, accion }:
+  { etiqueta?: string; titulo: string; id?: string; bajada?: string; accion?: { texto: string; href: string } }) {
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-3">
+      <div className="max-w-3xl">
+        {etiqueta && <p className="antetitulo mb-3">{etiqueta}</p>}
+        <h2 id={id} className="titulo-seccion">{titulo}</h2>
+        {bajada && <p className="mt-3 text-gris">{bajada}</p>}
+      </div>
+      {accion && <Link href={accion.href} className="enlace">{accion.texto} <span aria-hidden="true">→</span></Link>}
+    </div>
+  );
+}
+
+/** Banda a todo el ancho. Las secciones alternan fondo blanco y lavanda. */
+export function Seccion({ titulo, etiqueta, bajada, id, children, accion, fondo = "blanco" }:
+  { titulo?: string; etiqueta?: string; bajada?: string; id?: string; children: React.ReactNode;
+    accion?: { texto: string; href: string }; fondo?: "blanco" | "lavanda" }) {
+  const idTitulo = titulo && id ? `${id}-titulo` : undefined;
+  return (
+    <section id={id} aria-labelledby={idTitulo} className={fondo === "lavanda" ? "bg-scout-claro" : "bg-white"}>
+      <div className="contenedor py-10 lg:py-18">
+        {titulo && (
+          <div className="mb-6 lg:mb-8">
+            <TituloSeccion etiqueta={etiqueta} titulo={titulo} id={idTitulo} bajada={bajada} accion={accion} />
+          </div>
+        )}
+        {children}
       </div>
     </section>
   );
 }
 
-export function Seccion({ titulo, id, children, accion, className = "" }:
-  { titulo?: string; id?: string; children: React.ReactNode; accion?: { texto: string; href: string }; className?: string }) {
+/** Franja morada de cierre con un llamado a la acción. */
+export function Llamado({ titulo, children }: { titulo: string; children: React.ReactNode }) {
   return (
-    <section id={id} className={`contenedor mt-12 ${className}`} aria-labelledby={titulo && id ? `${id}-titulo` : undefined}>
-      {(titulo || accion) && (
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          {titulo && <h2 id={id ? `${id}-titulo` : undefined} className="text-2xl font-extrabold text-tinta sm:text-3xl">{titulo}</h2>}
-          {accion && (
-            <Link href={accion.href} className="inline-flex min-h-11 items-center font-bold text-scout underline-offset-4 hover:underline">
-              {accion.texto} <span aria-hidden="true">&nbsp;→</span>
-            </Link>
-          )}
-        </div>
-      )}
-      {children}
+    <section className="sobre-morado bg-scout text-white">
+      <div className="contenedor flex flex-wrap items-center justify-between gap-x-10 gap-y-5 py-12 lg:py-14">
+        <h2 className="max-w-[24ch] text-[1.625rem] font-extrabold leading-[1.1] font-stretch-[112%] lg:text-[2.125rem]">{titulo}</h2>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">{children}</div>
+      </div>
     </section>
   );
 }
 
-export function PuntoColor({ color, className = "h-3 w-3" }: { color: string; className?: string }) {
+export function PuntoColor({ color, className = "size-3" }: { color: string; className?: string }) {
   // El anillo hace visible el punto aunque el color sea muy claro (p. ej. Mundo Mejor).
-  return <span className={`inline-block shrink-0 rounded-full ring-1 ring-black/25 ${className}`} style={{ backgroundColor: color }} aria-hidden="true" />;
+  return <span className={`inline-block shrink-0 rounded-full ring-1 ring-black/30 ${className}`} style={{ backgroundColor: color }} aria-hidden="true" />;
 }
 
-export function Etiqueta({ children, tono = "neutro" }: { children: React.ReactNode; tono?: "neutro" | "aviso" | "ok" | "scout" }) {
-  const tonos = {
-    neutro: "bg-gray-100 text-gray-800",
-    aviso: "bg-amber-100 text-amber-900",
-    ok: "bg-green-100 text-green-900",
-    scout: "bg-scout-claro text-scout",
-  };
-  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-bold ${tonos[tono]}`}>{children}</span>;
+const TONOS = {
+  solido: "border-transparent bg-scout text-white",
+  medio: "border-transparent bg-scout-medio text-white",
+  lavanda: "border-transparent bg-lavanda text-scout",
+  neutro: "border-transparent bg-neutro text-gris",
+  pendiente: "border-dashed border-scout bg-white text-scout",
+};
+export function Etiqueta({ children, tono = "neutro" }: { children: React.ReactNode; tono?: keyof typeof TONOS }) {
+  return (
+    <span className={`inline-flex items-center whitespace-nowrap rounded-full border-[1.5px] px-3 py-0.5 text-sm font-bold ${TONOS[tono]}`}>
+      {children}
+    </span>
+  );
+}
+
+const ESTADO_CURSO: Record<EstadoCurso, { texto: string; tono: keyof typeof TONOS }> = {
+  proximamente: { texto: "Próximamente", tono: "lavanda" },
+  abierto: { texto: "Inscripciones abiertas", tono: "solido" },
+  "en-curso": { texto: "En curso", tono: "medio" },
+  finalizado: { texto: "Finalizado", tono: "neutro" },
+};
+export function EstadoDeCurso({ estado }: { estado: Curso["estado"] }) {
+  const e = estado ? ESTADO_CURSO[estado] : { texto: "Estado por confirmar", tono: "pendiente" as const };
+  return <Etiqueta tono={e.tono}>{e.texto}</Etiqueta>;
+}
+
+/** Aviso de dato pendiente: borde discontinuo, como en el sistema de diseño. */
+export function Pendiente({ children }: { children: React.ReactNode }) {
+  return <p className="rounded-sm border-[1.5px] border-dashed border-scout-medio px-4 py-3 text-[0.9375rem] text-gris">{children}</p>;
+}
+
+/** Mosaico «PDF» de las listas de documentos. */
+export function MosaicoPdf() {
+  return (
+    <span aria-hidden="true" className="flex h-13 w-11 shrink-0 items-end justify-center rounded-sm bg-lavanda pb-2 text-sm font-bold leading-none text-scout">PDF</span>
+  );
 }
 
 export function TarjetaEvento({ evento, categoria, conAnio = false }:
   { evento: Evento; categoria?: CategoriaEvento; conAnio?: boolean }) {
   return (
-    <article className="flex gap-3 rounded-2xl border border-black/10 bg-white p-4">
-      <PuntoColor color={categoria?.color ?? "#999999"} className="mt-1.5 h-3.5 w-3.5" />
+    <article className="tarjeta flex gap-3.5 p-5">
+      <PuntoColor color={categoria?.color ?? "#8a80a0"} className="mt-1.5 size-3.5" />
       <div className="min-w-0">
-        <h3 className="font-titulo font-bold leading-snug text-tinta">{evento.titulo}</h3>
-        <p className="mt-1 text-gris">
+        <h3 className="titulo-bloque">{evento.titulo}</h3>
+        <p className="mt-1.5 font-semibold">
           {evento.fechaInicio ? formatRango(evento.fechaInicio, evento.fechaFin, conAnio) : `Fechas por confirmar${evento.anio ? ` · ${evento.anio}` : ""}`}
           {evento.lugar && ` · ${evento.lugar}`}
         </p>
-        {categoria && <p className="mt-1 text-sm text-gris">{categoria.nombre}</p>}
-        {evento.descripcion && <p className="mt-2 text-sm">{evento.descripcion}</p>}
-        {evento.inscripcionUrl && (
-          <a href={evento.inscripcionUrl} target="_blank" rel="noopener noreferrer" className="btn mt-3 bg-scout text-white">
-            Inscríbete
-          </a>
-        )}
+        {categoria && <p className="text-base text-gris">{categoria.nombre}</p>}
+        {evento.descripcion && <p className="mt-2 text-base text-gris">{evento.descripcion}</p>}
+        {evento.inscripcionUrl && <div className="mt-3"><BotonExterno href={evento.inscripcionUrl}>Inscríbete</BotonExterno></div>}
       </div>
     </article>
   );
 }
 
-export function TarjetaRama({ rama }: { rama: Rama }) {
-  const texto = textoSobre(rama.color);
+/** Tarjeta vertical de rama: foto, insignia y nombre sobre velo morado. */
+export function TarjetaRama({ rama: r, foto, tono }: { rama: RamaMenu; foto: TipoFoto; tono?: string }) {
   return (
-    <Link href={`/ramas/${rama.id}`}
-      className="group flex flex-col overflow-hidden rounded-3xl border border-black/10 bg-white transition-shadow hover:shadow-lg">
-      <div className="px-5 py-4" style={{ backgroundColor: rama.color, color: texto }}>
-        <p className="text-sm font-bold">
-          {rama.edadMin} a {rama.edadMax} años{!rama.edadConfirmada && " · por confirmar"}
-        </p>
-        <h3 className="text-2xl font-extrabold">{rama.nombre}</h3>
-      </div>
-      <div className="flex flex-1 flex-col p-5">
-        <p className="text-gris">{rama.resumen}</p>
-        <span className="mt-auto inline-flex min-h-11 items-center pt-3 font-bold text-scout group-hover:underline">
-          Conoce {rama.nombre} <span aria-hidden="true">&nbsp;→</span>
-        </span>
-      </div>
+    <Link href={r.href} className="group relative block h-60 overflow-hidden rounded-sm text-white sm:h-90 lg:h-110">
+      <Foto foto={foto} tono={tono} sizes="(width >= 64rem) 20vw, 50vw" className="absolute inset-0 pr-16 sm:pr-20" />
+      <span className="absolute right-3 top-3 flex size-14 items-center justify-center rounded-sm bg-white sm:right-4 sm:top-4 sm:size-17">
+        <Insignia id={r.insignia} className="size-[85%] object-contain" />
+      </span>
+      <span className="absolute inset-x-0 bottom-0 flex min-h-24 flex-col justify-end bg-scout-oscuro/80 p-3.5 transition-colors group-hover:bg-scout-oscuro sm:min-h-36 sm:p-5">
+        <span className="font-titulo text-xl font-extrabold leading-[1.05] font-stretch-[112%] sm:text-[1.75rem]">{r.nombre}</span>
+        <span className="mt-1 text-[0.9375rem] leading-snug text-sobre-morado">{r.detalle}</span>
+      </span>
     </Link>
+  );
+}
+
+/** Lista «título + texto» con separadores: distintivos, datos, etc. */
+export function ListaDistintivos({ items }: { items: Distintivo[] }) {
+  return (
+    <dl>
+      {items.map((d) => (
+        <div key={d.titulo} className="border-t border-borde py-5">
+          <dt className="titulo-bloque">{d.titulo}</dt>
+          <dd className="mt-1.5 text-[1.0625rem]">{d.texto}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
 export function ListaPreguntas({ preguntas }: { preguntas: Pregunta[] }) {
   return (
-    <div className="divide-y divide-black/10 rounded-2xl border border-black/10 bg-white">
+    <div className="max-w-4xl border-t-2 border-scout">
       {preguntas.map((p) => (
-        <details key={p.pregunta} className="group p-1">
-          <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 rounded-xl px-4 py-3 font-titulo font-bold text-tinta hover:bg-scout-claro">
+        <details key={p.pregunta} className="group border-b border-borde">
+          <summary className="titulo-bloque flex min-h-14 list-none items-center justify-between gap-4 py-4 hover:underline">
             {p.pregunta}
-            <span className="text-xl text-scout transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            <span className="text-2xl text-scout transition-transform group-open:rotate-45" aria-hidden="true">+</span>
           </summary>
-          <p className="px-4 pb-4 text-gris">{p.respuesta ?? "Por confirmar. Escríbenos y te damos la información."}</p>
+          <p className="max-w-[65ch] pb-5 text-gris">{p.respuesta ?? "Por confirmar. Escríbenos y te damos la información."}</p>
         </details>
       ))}
     </div>
   );
 }
 
-export function BotonExterno({ href, children, variante = "primario" }:
-  { href: string; children: React.ReactNode; variante?: "primario" | "secundario" }) {
-  const clases = variante === "primario"
-    ? "bg-scout text-white hover:bg-scout-oscuro"
-    : "border-2 border-scout text-scout hover:bg-scout-claro";
+export function BotonExterno({ href, children, variante = "principal" }:
+  { href: string; children: React.ReactNode; variante?: "principal" | "secundario" }) {
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={`btn ${clases}`}>
-      {children}
+    <a href={href} target="_blank" rel="noopener noreferrer" className={`btn ${variante === "principal" ? "btn-principal" : "btn-secundario"}`}>
+      {children} <span aria-hidden="true">↗</span>
       <span className="sr-only"> (se abre en otra pestaña)</span>
     </a>
   );

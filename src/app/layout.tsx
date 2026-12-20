@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Source_Sans_3 } from "next/font/google";
+import { Archivo, Source_Sans_3 } from "next/font/google";
+import { Suspense } from "react";
 import "./globals.css";
-import Encabezado from "@/components/Encabezado";
+import BarraInferior from "@/components/BarraInferior";
+import Encabezado, { EncabezadoConRuta } from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
-import { getNavegacion, getOrganizacion } from "@/lib/data";
+import { getMenuRamas, getNavegacion, getOrganizacion } from "@/lib/data";
 
-const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"], weight: ["600", "700", "800"] });
+// Variable con eje de ancho: los títulos usan 106–118 %.
+const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: ["wdth"] });
 const sourceSans = Source_Sans_3({ variable: "--font-source-sans", subsets: ["latin"] });
 
 const org = getOrganizacion();
@@ -15,23 +18,25 @@ export const metadata: Metadata = {
   description: org.quienesSomos,
 };
 
-export const viewport: Viewport = { themeColor: "#4b12a3" };
+export const viewport: Viewport = { themeColor: "#4c13a1" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  const menu = { navegacion: getNavegacion(), ramas: getMenuRamas(), nombre: org.nombreCorto, telefono: org.contacto.telefono };
   return (
-    <html lang="es-SV" className={`${montserrat.variable} ${sourceSans.variable} h-full antialiased`}>
+    <html lang="es-SV" className={`${archivo.variable} ${sourceSans.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <a
-          href="#contenido"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-full focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-scout focus:shadow-lg"
-        >
+        <a href="#contenido"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-scout">
           Saltar al contenido
         </a>
-        <Encabezado navegacion={getNavegacion()} nombre={org.nombreCorto} />
-        <main id="contenido" className="flex-1">
-          {children}
-        </main>
-        <PiePagina organizacion={org} navegacion={getNavegacion()} />
+        <Suspense fallback={<Encabezado {...menu} />}>
+          <EncabezadoConRuta {...menu} />
+        </Suspense>
+        <main id="contenido" className="flex-1">{children}</main>
+        <PiePagina organizacion={org} navegacion={menu.navegacion} />
+        <Suspense>
+          <BarraInferior />
+        </Suspense>
       </body>
     </html>
   );

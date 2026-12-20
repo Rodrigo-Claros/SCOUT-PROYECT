@@ -7,6 +7,8 @@ export const MESES = [
   "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
 ];
 
+export const MESES_CORTOS = MESES.map((m) => m.slice(0, 3));
+
 const DIAS: Record<DiaSemana, string> = {
   lunes: "Lunes", martes: "Martes", miercoles: "Miércoles", jueves: "Jueves",
   viernes: "Viernes", sabado: "Sábados", domingo: "Domingos",
@@ -62,6 +64,23 @@ export function agruparPorMes(eventos: Evento[]) {
   }
   return [...grupos.entries()].sort(([a], [b]) => a.localeCompare(b));
 }
+
+/** Fecha de hoy en El Salvador (ISO), sin depender de la zona del servidor. */
+export const hoyEnElSalvador = () =>
+  new Intl.DateTimeFormat("en-CA", { timeZone: "America/El_Salvador" }).format(new Date());
+
+export type EstadoEvento = "proximo" | "en-curso" | "finalizado";
+export function estadoEvento(e: Pick<Evento, "fechaInicio" | "fechaFin">, hoy: string): EstadoEvento {
+  if (!e.fechaInicio || e.fechaInicio > hoy) return "proximo";
+  return (e.fechaFin ?? e.fechaInicio) < hoy ? "finalizado" : "en-curso";
+}
+
+/** "11 a 15 años" o "7 a 11 años · por confirmar". */
+export const edadesRama = (r: Pick<Rama, "edadMin" | "edadMax" | "edadConfirmada">) =>
+  `${r.edadMin} a ${r.edadMax} años${r.edadConfirmada ? "" : " · por confirmar"}`;
+
+/** Algunos resúmenes importados son solo nombres de archivo («Manual-de-…-2024 Descarga»). */
+export const resumenLegible = (t: string | null) => (t && !/\S+-\S+-\S+-\S+/.test(t) ? t : null);
 
 /** Rama que corresponde a una edad (mismo criterio que getRamaPorEdad). */
 export const ramaParaEdad = (ramas: Rama[], edad: number) =>

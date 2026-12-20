@@ -66,6 +66,15 @@ erDiagram
 | `faq.json` | `Pregunta` | 8 | Preguntas frecuentes para la página «Únete» | Redactadas con datos del sitio |
 | `estadisticas.json` | `Estadisticas` | 1 | Cifras para la portada (49 grupos, 338 adultos en cursos…) | Memoria 2025 |
 | `navegacion.json` | `Navegacion` | — | Menú principal y botones de llamada a la acción | Propuesta |
+| `uniforme.json` | `Uniforme` | 4 ramas + dirigencia | Insignias de compromiso, progresión y distintivos de cada rama | Manual del Uniforme 2022 |
+| `insignias.json` | `InsigniaId` | 43 | Archivo y tamaño de cada insignia en `public/insignias/` | Manual del Uniforme 2022 |
+| `certificados.json` | `Certificado` | 3 | Certificados en línea para campamentos nacionales | Diseño del portal |
+| `fotos.json` | `Foto` | 13 | Espacios para fotografías (hoy vacíos: se ve un marcador lavanda) | Pendiente |
+
+### Cómo agregar una foto
+
+1. Copia el archivo en `public/fotos/` (JPG o WebP, unos 1600 px de ancho).
+2. En `src/data/fotos.json`, cambia `"src": null` por `"src": "/fotos/archivo.jpg"` y describe la imagen en `alt`.
 
 ## 3. Estructura de carpetas (Next.js en Vercel)
 
@@ -77,7 +86,9 @@ scouts-prototipo/
 │  │  ├─ unete/page.tsx            Únete + FAQ + buscador por edad
 │  │  ├─ grupos/page.tsx           Directorio con mapa y filtros
 │  │  ├─ grupos/[numero]/page.tsx  Ficha de un grupo
-│  │  ├─ ramas/[id]/page.tsx       Manada, Unidad Scout, Caminantes, Rovers
+│  │  ├─ ramas/[id]/page.tsx       Manada, Unidad Scout, Caminantes, Rovers (con la camisa interactiva)
+│  │  ├─ ramas/dirigencia/page.tsx Dirigencia: uniforme e insignias de adultos
+│  │  ├─ buscar/page.tsx           Búsqueda en todo el sitio
 │  │  ├─ calendario/page.tsx       Calendario con colores por categoría
 │  │  ├─ adultos/cursos/page.tsx   Ruta de formación (MEAM)
 │  │  ├─ documentos/page.tsx       Biblioteca con filtros y buscador
@@ -87,7 +98,7 @@ scouts-prototipo/
 │  │  ├─ noticias/page.tsx
 │  │  └─ contacto/page.tsx
 │  ├─ components/                  Header, Footer, TarjetaGrupo, MapaGrupos, …
-│  ├─ data/        ✅ incluido     15 archivos JSON
+│  ├─ data/        ✅ incluido     19 archivos JSON
 │  ├─ lib/data.ts  ✅ incluido     funciones de consulta
 │  └─ types/       ✅ incluido     tipos TypeScript
 ├─ scripts/validar-datos.mjs ✅    revisa ids y referencias
@@ -99,10 +110,12 @@ scouts-prototipo/
 
 | Ruta | Funciones de `lib/data.ts` |
 |---|---|
-| `/` | `getEstadisticas()`, `getRamas()`, `getEventos({ desde: hoy })`, `getNoticias("noticia")` |
+| `/` | `getMenuRamas()`, `getEventos()`, `getCertificados()`, `getCursos()`, `getNoticias()`, `getDocumentos()`, `getFoto(id)` |
 | `/unete` | `getRamas()`, `getRamaPorEdad(edad)`, `getFaq("unete")`, `getCategoriasEventos()` |
 | `/grupos` | `getGrupos({ departamentoId, texto })`, `getDepartamentos()`, `getEstructura()` |
-| `/ramas/[id]` | `getRama(id)`, `getEventos({ categoria: id })` |
+| `/ramas/[id]` | `getRama(id)`, `getUniforme()`, `getEventos({ categoria: id })` |
+| `/ramas/dirigencia` | `getUniforme()`, `getRamas()` |
+| `/buscar` | `getIndiceBusqueda()` |
 | `/calendario` | `getEventos({ anio })`, `getCategoriasEventos()` |
 | `/adultos/cursos` | `getCursos()`, `getOrganizacion().pagos`, `getFaq("adultos")` |
 | `/documentos` | `getDocumentos({ categoria, soloVigentes, texto })`, `getCategoriasDocumentos()` |
@@ -133,6 +146,8 @@ node scripts/validar-datos.mjs
 
 ## 6. Datos pendientes (para pedir a la oficina)
 
+- **Fotografías** reales para los 13 espacios de `fotos.json`.
+- **Formularios de inscripción** de los cursos Introductorio y Básico: los enlaces publicados ya no existen (404). Faltan también fechas y estado de todos los cursos.
 - **Edades oficiales** de Manada, Caminantes y Rovers (el sitio se contradice).
 - **Grupos:** falta el nombre de los grupos 15, 32, 38 y 53, y el lugar de reunión de los grupos 22, 32, 49, 64, 110 y 130. Faltan también las coordenadas, las ramas de cada grupo y un contacto. Los horarios vienen de 2022 (`confirmado: false`).
 - **Calendario 2026–2027:** solo está publicado el de 2025; las fechas del World Scout Jamboree 2027 están por confirmar.

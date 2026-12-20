@@ -36,11 +36,11 @@ export default async function FichaGrupo({ params }: PageProps<"/grupos/[numero]
 
   return (
     <>
-      <Cabecera etiqueta={`Grupo ${g.numero}`} titulo={g.nombre ?? `Grupo ${g.numero}`}
+      <Cabecera etiqueta={`Grupo ${g.numero}`} ruta={[{ titulo: "Grupos", href: "/grupos" }, { titulo: `Grupo ${g.numero}` }]} titulo={g.nombre ?? `Grupo ${g.numero}`}
         bajada={g.nombre ? undefined : "Nombre por confirmar"} />
       <Seccion>
         <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
-          <dl className="divide-y divide-black/10 rounded-2xl border border-black/10">
+          <dl className="divide-y divide-borde rounded-lg border border-borde">
             {datos.map(([t, v]) => (
               <div key={t} className="grid gap-1 p-4 sm:grid-cols-[11rem_1fr]">
                 <dt className="font-semibold text-gris">{t}</dt>
@@ -48,10 +48,10 @@ export default async function FichaGrupo({ params }: PageProps<"/grupos/[numero]
               </div>
             ))}
           </dl>
-          <aside className="rounded-2xl bg-scout-claro p-6">
-            {(!g.horario || !g.horario.confirmado) && <Etiqueta tono="aviso">Horario por confirmar</Etiqueta>}
+          <aside className="self-start rounded-lg bg-scout-claro p-6">
+            {(!g.horario || !g.horario.confirmado) && <Etiqueta tono="pendiente">Horario por confirmar</Etiqueta>}
             {g.horario && <p className="mt-2 text-sm text-gris">Fuente del horario: {g.horario.fuente}.</p>}
-            <h2 className="mt-4 font-titulo text-lg font-bold">Contacto del grupo</h2>
+            <h2 className="mt-4 titulo-bloque">Contacto del grupo</h2>
             {g.contacto ? (
               <ul className="mt-2 space-y-1">
                 {g.contacto.nombre && <li>{g.contacto.nombre}</li>}
@@ -64,7 +64,7 @@ export default async function FichaGrupo({ params }: PageProps<"/grupos/[numero]
                 <a href={`mailto:${osn.email}`} className="font-bold text-scout underline">{osn.email}</a>
               </p>
             )}
-            <Link href="/grupos" className="btn mt-5 border-2 border-scout text-scout hover:bg-white">
+            <Link href="/grupos" className="btn mt-5 btn-secundario">
               <span aria-hidden="true">←</span> Volver al directorio
             </Link>
           </aside>

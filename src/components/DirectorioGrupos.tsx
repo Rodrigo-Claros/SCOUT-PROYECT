@@ -9,7 +9,7 @@ import TarjetaGrupo from "./TarjetaGrupo";
 // Leaflet usa `window`: solo se carga en el navegador.
 const MapaGrupos = dynamic(() => import("./MapaGrupos"), {
   ssr: false,
-  loading: () => <div className="h-80 w-full animate-pulse rounded-3xl bg-scout-claro sm:h-[26rem]" aria-label="Cargando mapa" />,
+  loading: () => <div className="h-80 w-full animate-pulse rounded-lg bg-scout-claro sm:h-[26rem]" aria-label="Cargando mapa" />,
 });
 
 export default function DirectorioGrupos({ grupos, departamentos, distritos }:
@@ -34,7 +34,7 @@ export default function DirectorioGrupos({ grupos, departamentos, distritos }:
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr]">
-      <div className="lg:sticky lg:top-20 lg:self-start">
+      <div className="lg:sticky lg:top-24 lg:self-start">
         <MapaGrupos puntos={puntos} seleccionado={departamentoId}
           alElegir={(id) => setDepartamentoId(id === departamentoId ? "" : id)} />
         <p className="mt-2 text-sm text-gris">
@@ -47,7 +47,7 @@ export default function DirectorioGrupos({ grupos, departamentos, distritos }:
           <div>
             <label htmlFor="departamento" className="block text-sm font-bold">Departamento</label>
             <select id="departamento" value={departamentoId} onChange={(e) => setDepartamentoId(e.target.value)}
-              className="mt-1 h-12 w-full rounded-xl border-2 border-black/15 bg-white px-3">
+              className="campo mt-1">
               <option value="">Todos ({grupos.length})</option>
               {conGrupos.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -60,7 +60,7 @@ export default function DirectorioGrupos({ grupos, departamentos, distritos }:
             <label htmlFor="buscar-grupo" className="block text-sm font-bold">Buscar</label>
             <input id="buscar-grupo" type="search" value={texto} onChange={(e) => setTexto(e.target.value)}
               placeholder="Número, nombre o lugar"
-              className="mt-1 h-12 w-full rounded-xl border-2 border-black/15 px-3" />
+              className="campo mt-1" />
           </div>
         </div>
 
@@ -76,10 +76,10 @@ export default function DirectorioGrupos({ grupos, departamentos, distritos }:
             ))}
           </div>
         ) : (
-          <div className="mt-3 rounded-2xl bg-scout-claro p-6">
+          <div className="mt-3 rounded-lg bg-scout-claro p-6">
             <p className="font-bold">No encontramos grupos con esa búsqueda.</p>
             <button type="button" onClick={() => { setTexto(""); setDepartamentoId(""); }}
-              className="btn mt-3 border-2 border-scout text-scout hover:bg-white">Ver todos los grupos</button>
+              className="btn mt-3 btn-secundario">Ver todos los grupos</button>
           </div>
         )}
       </div>

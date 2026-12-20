@@ -1,0 +1,30 @@
+[
+  {
+    "id": "ley-crecer-juntos",
+    "emisor": "CONAPINA · Gobierno de El Salvador",
+    "nombre": "Ley Crecer Juntos",
+    "descripcion": "Formación sobre la Ley Crecer Juntos para la protección integral de la primera infancia, niñez y adolescencia.",
+    "plataforma": "conapina.gob.sv",
+    "url": "https://www.conapina.gob.sv/",
+    "accion": "Ir a CONAPINA",
+    "nota": "El diseño enlaza formacion.conapina.gob.sv, dominio que no responde (dic. 2026). Confirmar la dirección del curso."
+  },
+  {
+    "id": "sfh-1",
+    "emisor": "Organización Mundial del Movimiento Scout",
+    "nombre": "Safe from Harm 1: aprendizajes esenciales",
+    "descripcion": "Primer módulo de la serie A Salvo del Peligro. Disponible en español; requiere una cuenta de scout.org.",
+    "plataforma": "learn.scout.org",
+    "url": "https://learn.scout.org/resource/sfh-1-safe-harm-essential-learnings",
+    "accion": "Ir al curso SfH 1"
+  },
+  {
+    "id": "sfh-2",
+    "emisor": "Organización Mundial del Movimiento Scout",
+    "nombre": "Safe from Harm 2: aprendizaje avanzado",
+    "descripcion": "Continuación de SfH 1 para personas voluntarias y personal. Disponible en español.",
+    "plataforma": "learn.scout.org",
+    "url": "https://learn.scout.org/resource/sfh-2-safe-harm-advanced-learning-wosm-volunteer-and-staff",
+    "accion": "Ir al curso SfH 2"
+  }
+]

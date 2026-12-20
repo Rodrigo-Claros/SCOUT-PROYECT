@@ -21,37 +21,37 @@ export default function EspacioSeguro() {
       <Seccion>
         <div className="grid gap-6 md:grid-cols-[1.3fr_1fr]">
           <div>
-            <h2 className="text-2xl font-extrabold">Nuestra política</h2>
+            <h2 className="titulo-bloque text-[1.625rem]">Nuestra política</h2>
             <p className="mt-3 text-lg">
               La asociación cuenta con la política <strong>{politica ?? "A Salvo del Peligro"}</strong>.
               {" "}{getFaq("seguridad")[0]?.respuesta}
             </p>
-            <h3 className="mt-6 font-titulo text-lg font-bold">Cursos obligatorios para adultos</h3>
+            <h3 className="mt-6 titulo-bloque">Cursos obligatorios para adultos</h3>
             <ul className="mt-3 space-y-2">
               {obligatorios.map((c) => (
-                <li key={c.id} className="flex gap-3 rounded-xl bg-scout-claro p-3">
+                <li key={c.id} className="flex gap-3 rounded-sm bg-scout-claro p-3">
                   <span className="font-bold text-scout" aria-hidden="true">✓</span>
                   <span>{c.nombre}{c.otorga && <span className="block text-sm text-gris">{c.otorga}</span>}</span>
                 </li>
               ))}
             </ul>
-            <Link href="/adultos/cursos" className="inline-flex min-h-11 items-center pt-2 font-bold text-scout underline-offset-4 hover:underline">
-              Ver la ruta de formación <span aria-hidden="true">&nbsp;→</span>
+            <Link href="/adultos/cursos" className="enlace pt-2">
+              Ver la ruta de formación <span aria-hidden="true">→</span>
             </Link>
           </div>
 
-          <aside aria-labelledby="reportar" className="self-start rounded-3xl bg-scout-oscuro p-6 text-white sm:p-8">
-            <h2 id="reportar" className="text-2xl font-extrabold">¿Necesitas reportar una situación?</h2>
+          <aside aria-labelledby="reportar" className="sobre-morado self-start rounded-lg bg-scout-oscuro p-6 text-white sm:p-8">
+            <h2 id="reportar" className="titulo-bloque text-[1.625rem] text-white">¿Necesitas reportar una situación?</h2>
             <p className="mt-3 text-white/90">
               Si ves o vives algo que te preocupa, cuéntanoslo a la {osn.area}.
             </p>
             <div className="mt-5 flex flex-col gap-3">
-              <a href={`tel:${tel.replace(/[^+\d]/g, "")}`} className="btn bg-white text-scout hover:bg-scout-claro">Llamar al {tel}</a>
-              <a href={`mailto:${osn.email}?subject=Reporte%20A%20Salvo%20del%20Peligro`} className="btn border-2 border-white text-white hover:bg-white/15">
+              <a href={`tel:${tel.replace(/[^+\d]/g, "")}`} className="btn btn-blanco">Llamar al {tel}</a>
+              <a href={`mailto:${osn.email}?subject=Reporte%20A%20Salvo%20del%20Peligro`} className="btn btn-contorno">
                 Escribir a {osn.area}
               </a>
               {org.contacto.whatsapp && (
-                <a href={`https://wa.me/${org.contacto.whatsapp.replace(/\D/g, "")}`} className="btn border-2 border-white text-white hover:bg-white/15">WhatsApp</a>
+                <a href={`https://wa.me/${org.contacto.whatsapp.replace(/\D/g, "")}`} className="btn btn-contorno">WhatsApp</a>
               )}
             </div>
             <p className="mt-4 text-sm text-white/80">Si hay un peligro inmediato, llama al 911.</p>
@@ -61,7 +61,7 @@ export default function EspacioSeguro() {
 
       {docsSeguridad.length > 0 && (
         <Seccion titulo="Documentos de seguridad" id="documentos" accion={{ texto: "Ver biblioteca", href: "/documentos" }}>
-          <ul className="divide-y divide-black/10 rounded-2xl border border-black/10">
+          <ul className="divide-y divide-borde rounded-lg border border-borde">
             {docsSeguridad.map((d) => (
               <li key={d.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                 <span className="font-titulo font-bold">{d.titulo}</span>

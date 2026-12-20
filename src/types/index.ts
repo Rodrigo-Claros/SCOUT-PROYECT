@@ -1,6 +1,8 @@
 // Modelo de datos del prototipo — Scouts de El Salvador
 // Cada tipo corresponde a un archivo en src/data/*.json
 
+import type { InsigniaId } from "@/lib/insignias";
+
 export type RamaId = "manada" | "scouts" | "caminantes" | "rovers";
 export type CategoriaEventoId =
   | RamaId | "adultos" | "nacional" | "red-jovenes" | "mundo-mejor" | "todas" | "internacional";
@@ -62,7 +64,30 @@ export interface Curso {
   modalidad: "virtual" | "presencial" | "mixta" | null;
   obligatorio: boolean; otorga: string | null; requisitos: string[];
   participantes2025: number | null;
+  // Ficha para la portada y el catálogo. null = por confirmar.
+  tipo: string | null; descripcion: string | null;
+  estado: EstadoCurso | null; fecha: string | null;
+  inscripcionUrl: string | null; destacado: boolean; nota?: string;
 }
+export type EstadoCurso = "proximamente" | "abierto" | "en-curso" | "finalizado";
+
+export interface Certificado {
+  id: string; emisor: string; nombre: string; descripcion: string;
+  plataforma: string; url: string; accion: string; nota?: string;
+}
+
+// Uniforme e insignias por rama (Manual del Uniforme Scout 2022)
+export interface Distintivo { titulo: string; texto: string }
+export interface EtapaProgresion { nombre: string; insignia: InsigniaId | null; texto: string }
+export interface UniformeRama {
+  antetitulo: string; insignia: InsigniaId; simbolismo: Distintivo;
+  cinta: string | null; progresion: string; etapas: EtapaProgresion[];
+  otras: Distintivo[]; llamado: string;
+}
+export interface Uniforme { fuente: string; ramas: Record<RamaId, UniformeRama>; dirigencia: Distintivo[] }
+
+/** Espacio para fotografía. src null = se muestra un marcador con la etiqueta. */
+export interface Foto { src: string | null; alt: string; etiqueta: string }
 
 export type CategoriaDocumentoId =
   | "inscripciones" | "programa-jovenes" | "formacion-adultos" | "seguridad-y-salidas"
@@ -88,5 +113,7 @@ export interface Estadisticas {
   adultosEnCursos: number; insigniasMaderaEntregadas: number; eventosNacionales: number;
   miembrosInscritos: number | null; nota?: string;
 }
-export interface ItemMenu { titulo: string; href: string; destacado?: boolean; hijos?: ItemMenu[] }
+export interface ItemMenu { titulo: string; href: string; destacado?: boolean; hijos?: ItemMenu[]; grupo?: string }
+export interface RamaMenu { nombre: string; href: string; detalle: string; insignia: InsigniaId }
+export interface ResultadoBusqueda { tipo: string; titulo: string; detalle: string | null; href: string; externo: boolean }
 export interface Navegacion { principal: ItemMenu[]; llamadasAccion: { titulo: string; href: string }[] }

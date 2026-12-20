@@ -18,14 +18,14 @@ export default function Calendario({ eventos, sinFecha, categorias }:
   return (
     <>
       <fieldset>
-        <legend className="font-titulo font-bold">Filtra por categoría</legend>
+        <legend className="font-bold">Filtra por categoría</legend>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Chip activo={!filtro} onClick={() => setFiltro("")}>Todas</Chip>
+          <button type="button" aria-pressed={!filtro} onClick={() => setFiltro("")} className="chip">Todas</button>
           {usadas.map((c) => (
-            <Chip key={c.id} activo={filtro === c.id} onClick={() => setFiltro(filtro === c.id ? "" : c.id)}>
+            <button key={c.id} type="button" aria-pressed={filtro === c.id} onClick={() => setFiltro(filtro === c.id ? "" : c.id)} className="chip">
               <PuntoColor color={c.color} />
               {c.nombre}
-            </Chip>
+            </button>
           ))}
         </div>
       </fieldset>
@@ -34,13 +34,11 @@ export default function Calendario({ eventos, sinFecha, categorias }:
         {visibles.length + sinFechaVisibles.length} eventos{filtro && ` · ${cat(filtro)?.nombre}`}
       </p>
 
-      <div className="mt-4 space-y-10">
+      <div className="mt-4 space-y-12">
         {meses.map(([clave, lista]) => (
           <section key={clave} aria-labelledby={`mes-${clave}`}>
-            <h2 id={`mes-${clave}`} className="sticky top-16 z-10 -mx-1 bg-white/95 px-1 py-2 text-xl font-extrabold text-scout backdrop-blur">
-              {nombreMes(clave)}
-            </h2>
-            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+            <h2 id={`mes-${clave}`} className="titulo-bloque sticky top-16 z-10 border-b-2 border-scout bg-white py-3 text-2xl xl:top-18">{nombreMes(clave)}</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {lista.map((e) => <TarjetaEvento key={e.id} evento={e} categoria={cat(e.categoria)} />)}
             </div>
           </section>
@@ -48,28 +46,16 @@ export default function Calendario({ eventos, sinFecha, categorias }:
 
         {sinFechaVisibles.length > 0 && (
           <section aria-labelledby="mes-sin-fecha">
-            <h2 id="mes-sin-fecha" className="text-xl font-extrabold text-scout">Fechas por confirmar</h2>
-            <p className="mt-1 text-gris">Eventos anunciados sin fecha publicada todavía.</p>
-            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <h2 id="mes-sin-fecha" className="titulo-bloque border-b-2 border-scout py-3 text-2xl">Fechas por confirmar</h2>
+            <p className="mt-3 text-gris">Eventos anunciados sin fecha publicada todavía.</p>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
               {sinFechaVisibles.map((e) => <TarjetaEvento key={e.id} evento={e} categoria={cat(e.categoria)} />)}
             </div>
           </section>
         )}
 
-        {meses.length === 0 && sinFechaVisibles.length === 0 && (
-          <p className="rounded-2xl bg-scout-claro p-5">No hay eventos en esta categoría.</p>
-        )}
+        {meses.length === 0 && sinFechaVisibles.length === 0 && <p className="tarjeta p-5">No hay eventos en esta categoría.</p>}
       </div>
     </>
-  );
-}
-
-function Chip({ activo, onClick, children }: { activo: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button type="button" aria-pressed={activo} onClick={onClick}
-      className={`inline-flex min-h-11 items-center gap-2 rounded-full border-2 px-4 text-sm font-semibold transition-colors ${
-        activo ? "border-scout bg-scout text-white" : "border-black/15 bg-white text-tinta hover:border-scout"}`}>
-      {children}
-    </button>
   );
 }

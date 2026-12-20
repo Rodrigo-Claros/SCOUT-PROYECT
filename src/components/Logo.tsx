@@ -1,16 +1,20 @@
-// Marca provisional del prototipo (no es el logotipo oficial).
-export default function Logo({ nombre, claro = false }: { nombre: string; claro?: boolean }) {
+import Image from "next/image";
+
+// Emblema de la Marca Scout Nacional (2022), tomado del Manual del Uniforme.
+export function Emblema({ className = "size-12" }: { className?: string }) {
   return (
-    <span className="flex items-center gap-2.5">
-      <svg viewBox="0 0 40 40" className="h-9 w-9 shrink-0" aria-hidden="true">
-        <circle cx="20" cy="20" r="20" fill={claro ? "#ffffff" : "#4b12a3"} />
-        <path
-          d="M20 6l3.2 9.8H33l-7.9 5.8 3 9.4L20 25.2 11.9 31l3-9.4L7 15.8h9.8z"
-          fill={claro ? "#4b12a3" : "#ffffff"}
-        />
-      </svg>
-      <span className={`font-titulo text-[0.95rem] font-extrabold leading-tight ${claro ? "text-white" : "text-scout"}`}>
-        {nombre}
+    <span className={`flex shrink-0 items-center justify-center rounded-full bg-white ${className}`}>
+      <Image src="/emblema.png" width={182} height={198} alt="" className="h-[68%] w-auto" />
+    </span>
+  );
+}
+
+export default function Logo() {
+  return (
+    <span className="flex items-center gap-3">
+      <Emblema className="size-10 xl:size-12" />
+      <span className="font-titulo text-base font-extrabold leading-[1.05] font-stretch-[112%] xl:text-lg">
+        Scouts de<br />El Salvador
       </span>
     </span>
   );

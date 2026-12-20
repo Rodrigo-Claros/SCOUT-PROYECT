@@ -1,0 +1,67 @@
+{
+  "portada-principal": {
+    "src": null,
+    "alt": "Scouts en un campamento o excursión",
+    "etiqueta": "Foto principal: campamento o excursión"
+  },
+  "portada-secundaria": {
+    "src": null,
+    "alt": "Scouts en una actividad de servicio",
+    "etiqueta": "Foto: servicio o convivencia"
+  },
+  "rama-manada": {
+    "src": null,
+    "alt": "Lobatos y lobeznas de la Manada",
+    "etiqueta": "Foto real · Manada"
+  },
+  "rama-scouts": {
+    "src": null,
+    "alt": "Patrulla de la Unidad Scout",
+    "etiqueta": "Foto real · Unidad Scout"
+  },
+  "rama-caminantes": {
+    "src": null,
+    "alt": "Comunidad de Caminantes",
+    "etiqueta": "Foto real · Caminantes"
+  },
+  "rama-rovers": {
+    "src": null,
+    "alt": "Clan Rover",
+    "etiqueta": "Foto real · Rovers"
+  },
+  "rama-dirigencia": {
+    "src": null,
+    "alt": "Dirigentes voluntarios",
+    "etiqueta": "Foto real · Dirigencia"
+  },
+  "galeria-campamento": {
+    "src": null,
+    "alt": "Campamento scout",
+    "etiqueta": "Campamento"
+  },
+  "galeria-excursion": {
+    "src": null,
+    "alt": "Excursión scout",
+    "etiqueta": "Excursión"
+  },
+  "galeria-servicio": {
+    "src": null,
+    "alt": "Servicio comunitario",
+    "etiqueta": "Servicio comunitario"
+  },
+  "galeria-formacion": {
+    "src": null,
+    "alt": "Formación de dirigentes",
+    "etiqueta": "Formación de dirigentes"
+  },
+  "galeria-convivencia": {
+    "src": null,
+    "alt": "Convivencia scout",
+    "etiqueta": "Convivencia"
+  },
+  "unete": {
+    "src": null,
+    "alt": "Nuevos scouts con sus familias",
+    "etiqueta": "Fotografía real: nuevos scouts con sus familias"
+  }
+}

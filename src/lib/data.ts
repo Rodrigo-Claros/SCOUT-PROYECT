@@ -1,7 +1,7 @@
 // Capa de acceso a datos. Hoy lee JSON estáticos; mañana puede leer de
 // WordPress (REST), Supabase u otro CMS sin cambiar los componentes.
 import type * as T from "@/types";
-import { ramaParaEdad } from "@/lib/formato";
+import { edadesRama, formatFecha, ramaParaEdad } from "@/lib/formato";
 import organizacion from "@/data/organizacion.json";
 import ramas from "@/data/ramas.json";
 import estructura from "@/data/estructura.json";
@@ -17,6 +17,9 @@ import programas from "@/data/programas.json";
 import faq from "@/data/faq.json";
 import estadisticas from "@/data/estadisticas.json";
 import navegacion from "@/data/navegacion.json";
+import certificados from "@/data/certificados.json";
+import uniforme from "@/data/uniforme.json";
+import fotos from "@/data/fotos.json";
 
 export const getOrganizacion = () => organizacion as T.Organizacion;
 export const getNavegacion = () => navegacion as T.Navegacion;
@@ -24,6 +27,8 @@ export const getEstadisticas = () => estadisticas as T.Estadisticas;
 export const getProgramas = () => programas as T.Programa[];
 // Copia antes de ordenar: .sort() modificaría el arreglo importado del JSON.
 export const getCursos = () => [...(cursos as T.Curso[])].sort((a, b) => (a.nivel ?? 0) - (b.nivel ?? 0));
+export const getCertificados = () => certificados as T.Certificado[];
+export const getFoto = (id: keyof typeof fotos) => fotos[id] as T.Foto;
 export const getFaq = (categoria?: string) =>
   (faq as T.Pregunta[]).filter((p) => !categoria || p.categoria === categoria);
 
@@ -31,6 +36,16 @@ export const getFaq = (categoria?: string) =>
 export const getRamas = () => ramas as T.Rama[];
 export const getRama = (id: string) => getRamas().find((r) => r.id === id);
 export const getRamaPorEdad = (edad: number) => ramaParaEdad(getRamas(), edad);
+
+export const getUniforme = () => uniforme as T.Uniforme;
+
+/** Las cinco entradas del menú «Ramas»: las cuatro ramas y la Dirigencia. */
+export const getMenuRamas = (): T.RamaMenu[] => [
+  ...getRamas().map((r) => ({
+    nombre: r.nombre, href: `/ramas/${r.id}`, detalle: edadesRama(r), insignia: getUniforme().ramas[r.id].insignia,
+  })),
+  { nombre: "Dirigencia", href: "/ramas/dirigencia", detalle: "Personas adultas voluntarias", insignia: "region-interamericana" },
+];
 
 // Estructura y grupos
 export const getEstructura = () => estructura as T.Estructura;
@@ -59,16 +74,6 @@ export const getEventosSinFecha = () =>
   (eventos as T.Evento[]).filter((e) => !e.fechaInicio)
     .sort((a, b) => (a.anio ?? 0) - (b.anio ?? 0));
 
-// Para la portada: próximos eventos desde `hoy`; si no hay (el calendario
-// publicado ya pasó), los más recientes del último calendario disponible.
-export function getEventosDestacados(hoy: string, cantidad = 4) {
-  const proximos = getEventos({ desde: hoy });
-  if (proximos.length > 0) return { modo: "proximos" as const, eventos: proximos.slice(0, cantidad) };
-  const conFecha = getEventos().filter((e) => e.fechaInicio);
-  const anio = Number(conFecha.at(-1)?.fechaInicio?.slice(0, 4)) || null;
-  return { modo: "recientes" as const, anio, eventos: conFecha.slice(-cantidad).reverse() };
-}
-
 // Documentos
 export const getCategoriasDocumentos = () => categoriasDocumentos as T.CategoriaDocumento[];
 export const getDocumentos = (f: { categoria?: string; soloVigentes?: boolean; texto?: string } = {}) =>
@@ -83,3 +88,26 @@ export const getDocumentos = (f: { categoria?: string; soloVigentes?: boolean; t
 export const getNoticias = (tipo?: T.Noticia["tipo"]) =>
   (noticias as T.Noticia[]).filter((n) => !tipo || n.tipo === tipo)
     .sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+// Buscador del sitio: un índice ligero con lo que ya está publicado.
+export function getIndiceBusqueda(): T.ResultadoBusqueda[] {
+  const categoria = (id: string) => getCategoriasDocumentos().find((c) => c.id === id)?.nombre ?? null;
+  const paginas = getNavegacion().principal.flatMap((i) => [i, ...(i.hijos ?? []).filter((h) => h.href !== i.href)]);
+  return [
+    ...paginas.map((p) => ({ tipo: "Página", titulo: p.titulo, detalle: null, href: p.href, externo: false })),
+    ...getCursos().map((c) => ({ tipo: "Curso", titulo: c.nombre, detalle: c.descripcion, href: "/adultos/cursos", externo: false })),
+    ...getGrupos().map((g) => ({
+      tipo: "Grupo", titulo: `Grupo ${g.numero}${g.nombre ? ` ${g.nombre}` : ""}`, detalle: g.lugarReunion,
+      href: `/grupos/${g.numero}`, externo: false,
+    })),
+    ...getDocumentos().map((d) => ({
+      tipo: "Documento", titulo: d.titulo, detalle: `${categoria(d.categoria)} · ${d.anio}${d.vigente ? "" : " · Histórico"}`,
+      href: d.url, externo: true,
+    })),
+    ...getNoticias().map((n) => ({ tipo: "Noticia", titulo: n.titulo, detalle: formatFecha(n.fecha), href: n.urlOriginal, externo: true })),
+    ...getEventos().map((e) => ({
+      tipo: "Evento", titulo: e.titulo, detalle: e.fechaInicio ?? (e.anio ? `${e.anio} · fechas por confirmar` : null),
+      href: "/calendario", externo: false,
+    })),
+  ];
+}

@@ -1,6 +1,6 @@
 // Revisa que los JSON sean coherentes: ids únicos y referencias válidas.
 // Uso: node scripts/validar-datos.mjs
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 const d = (f) => JSON.parse(readFileSync(new URL(`../src/data/${f}.json`, import.meta.url)));
 const errores = [], avisos = [];
 const unicos = (arr, campo, nombre) => {
@@ -26,6 +26,18 @@ eventos.forEach((e) => {
 });
 docs.forEach((x) => !cd.has(x.categoria) && errores.push(`documento ${x.id}: categoría ${x.categoria} no existe`));
 ramas.filter((r) => !r.edadConfirmada).forEach((r) => avisos.push(`rama ${r.id}: edades por confirmar`));
+// Imágenes: cada insignia y foto debe existir en public/, y el uniforme solo usa insignias registradas.
+const insignias = d("insignias"), fotos = d("fotos");
+const enPublic = (src) => existsSync(new URL(`../public${src}`, import.meta.url));
+for (const [id, i] of Object.entries(insignias)) if (!enPublic(i.src)) errores.push(`insignia ${id}: no existe public${i.src}`);
+for (const [id, f] of Object.entries(fotos)) {
+  if (!f.src) avisos.push(`foto ${id}: falta la fotografía`);
+  else if (!enPublic(f.src)) errores.push(`foto ${id}: no existe public${f.src}`);
+}
+JSON.stringify(d("uniforme"), (clave, v) => {
+  if (clave === "insignia" && v && !insignias[v]) errores.push(`uniforme: insignia ${v} no existe`);
+  return v;
+});
 console.log(`Grupos ${grupos.length} · Eventos ${eventos.length} · Documentos ${docs.length} (${docs.filter((x) => x.vigente).length} vigentes)`);
 console.log(`\nAvisos (${avisos.length}):\n  ` + avisos.join("\n  "));
 if (errores.length) { console.error(`\nErrores (${errores.length}):\n  ` + errores.join("\n  ")); process.exit(1); }

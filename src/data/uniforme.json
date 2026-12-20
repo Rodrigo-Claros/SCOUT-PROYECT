@@ -1,0 +1,248 @@
+{
+  "fuente": "Manual del Uniforme Scout, Asociación de Scouts de El Salvador, vigente desde el 25 de abril de 2022.",
+  "ramas": {
+    "manada": {
+      "antetitulo": "Lobatos y lobeznas",
+      "insignia": "compromiso-manada",
+      "simbolismo": {
+        "titulo": "Insignia de compromiso",
+        "texto": "La insignia de compromiso de la Manada tiene fondo anaranjado y azul oscuro, con una huella de lobo blanca y las palabras LOBATOS y LOBEZNAS. Se porta en la bolsa izquierda desde la ceremonia de compromiso."
+      },
+      "cinta": "seisenero",
+      "progresion": "Pieza cuadrada de 5 × 5 cm, a la izquierda del pecho. Las insignias de progresión se sustituyen: solo se porta la de la etapa actual.",
+      "etapas": [
+        {
+          "nombre": "Lobo Pata Tierna",
+          "insignia": "manada-pata-tierna",
+          "texto": "Fondo amarillo y borde azul, con un lobo gris sentado."
+        },
+        {
+          "nombre": "Lobo Saltador",
+          "insignia": "manada-saltador",
+          "texto": "Fondo amarillo y borde morado, con un lobo gris saltando."
+        },
+        {
+          "nombre": "Lobo Rastreador",
+          "insignia": "manada-rastreador",
+          "texto": "Fondo amarillo y borde rojo, con un lobo gris olfateando."
+        },
+        {
+          "nombre": "Lobo Cazador",
+          "insignia": "manada-cazador",
+          "texto": "Fondo amarillo y borde verde, con un lobo gris erguido."
+        }
+      ],
+      "otras": [
+        {
+          "titulo": "Cinta de rango",
+          "texto": "Anillo azul con franjas amarillas y la Cruz de Santiago: dos franjas para el seisenero, una para el subseisenero. Hombrera izquierda, 4,5 × 5 cm."
+        },
+        {
+          "titulo": "Cinta de seisena",
+          "texto": "Anillo del color de la seisena (negro, blanco, gris, café o marrón, según los colores de los lobos). Hombrera izquierda."
+        },
+        {
+          "titulo": "Especialidades",
+          "texto": "Cuatro piezas que forman un círculo en la manga izquierda: Ciencia y tecnología, Arte, expresión y cultura, Deportes y Servicio a los demás. Morado con una especialidad del grupo, verde con dos, azul con tres o más."
+        },
+        {
+          "titulo": "Vida al Aire Libre",
+          "texto": "Se sustituye por color: amarillo al completar los mínimos técnicos; verde, azul o rojo al dominar una, dos o tres áreas (cabuyería, campismo, exploración)."
+        }
+      ],
+      "llamado": "¿Quieres que tu hija o hijo se una a la Manada?"
+    },
+    "scouts": {
+      "antetitulo": "Scouts",
+      "insignia": "compromiso-scouts",
+      "simbolismo": {
+        "titulo": "Simbolismo de la insignia",
+        "texto": "Es momento de iniciar una nueva aventura: valerse de mapas, descubrir territorios explorados por otros y estar preparados con la brújula para encontrar el norte que guíe la búsqueda de nuevos horizontes."
+      },
+      "cinta": "guía de patrulla",
+      "progresion": "Se coloca a la izquierda del pecho, sobre la bolsa. Las insignias de progresión se sustituyen: solo se porta la de la etapa actual.",
+      "etapas": [
+        {
+          "nombre": "Pista",
+          "insignia": "scouts-pista",
+          "texto": "Fondo amarillo con ondas azul oscuro y la Rosa de los Vientos con la Flor de Lis en rojo."
+        },
+        {
+          "nombre": "Senda",
+          "insignia": "scouts-senda",
+          "texto": "Fondo verde con una vereda amarilla y la Rosa de los Vientos con Flor de Lis en azul oscuro."
+        },
+        {
+          "nombre": "Rumbo",
+          "insignia": "scouts-rumbo",
+          "texto": "Fondo azul con cinco estrellas blancas, como un cielo constelado, y la Rosa de los Vientos en amarillo."
+        },
+        {
+          "nombre": "Travesía",
+          "insignia": "scouts-travesia",
+          "texto": "Fondo morado pálido con un globo terráqueo rojo y amarillo y la Rosa de los Vientos blanca."
+        }
+      ],
+      "otras": [
+        {
+          "titulo": "Cinta de rango",
+          "texto": "Anillo azul con franjas doradas y la Cruz de Santiago: dos franjas para el guía, una para el subguía. Hombrera izquierda."
+        },
+        {
+          "titulo": "Cintas de patrulla",
+          "texto": "Listones de hasta tres colores, de 10 cm de largo y 1,5 cm de ancho, sujetos a la hombrera izquierda. Representan al animal tótem de la patrulla."
+        },
+        {
+          "titulo": "Especialidades",
+          "texto": "Círculo azul con una herradura del color del área y la palabra SCOUTS. Hasta cinco en la manga izquierda; después, en una banda azul cruzada."
+        },
+        {
+          "titulo": "Servicio a la comunidad",
+          "texto": "En la manga derecha, bajo el número de grupo. Lleva cero a tres estrellas según las horas de servicio."
+        },
+        {
+          "titulo": "Bordón",
+          "texto": "Pieza de madera de unos 1,60 m de largo y 5 cm de diámetro. Los guías llevan el banderín de su patrulla."
+        }
+      ],
+      "llamado": "¿Quieres ser parte de una patrulla?"
+    },
+    "caminantes": {
+      "antetitulo": "Comunidad de Caminantes",
+      "insignia": "compromiso-caminantes",
+      "simbolismo": {
+        "titulo": "Simbolismo de la insignia",
+        "texto": "He sido un explorador y quiero conquistar el mundo. Frente a mí se abre un camino que invita a recorrerlo con el alma y la mente limpias; en el horizonte se dibuja el fin de pista."
+      },
+      "cinta": "coordinador de equipo",
+      "progresion": "Las etapas se colocan a la izquierda del pecho. Ix Balam pasa a la manga izquierda.",
+      "etapas": [
+        {
+          "nombre": "Búsqueda",
+          "insignia": "caminantes-busqueda",
+          "texto": "Primer nivel. Fondo amarillo con líneas que asemejan un globo terráqueo y una Rosa de los Vientos con Flor de Lis blanca."
+        },
+        {
+          "nombre": "Encuentro",
+          "insignia": "caminantes-encuentro",
+          "texto": "Segundo nivel. Fondo verde con el globo terráqueo y la Rosa de los Vientos en verde suave, azul negro y blanco."
+        },
+        {
+          "nombre": "Desafío",
+          "insignia": "caminantes-desafio",
+          "texto": "Tercer nivel. Fondo azul negro con la Rosa de los Vientos en celeste, naranja y blanco."
+        },
+        {
+          "nombre": "Ix Balam (Joven Jaguar)",
+          "insignia": "caminantes-ix-balam",
+          "texto": "Círculo celeste con marco dorado y cabeza de jaguar guerrero. Requiere Desafío, Vida al Aire Libre en fondo rojo, un proyecto comunitario y al menos cuatro competencias. Va en la manga izquierda y sustituye a las demás."
+        }
+      ],
+      "otras": [
+        {
+          "titulo": "Cinta de rango",
+          "texto": "Anillo azul con franjas amarillas: dos para el coordinador de equipo, una para el subcoordinador. Hombrera izquierda."
+        },
+        {
+          "titulo": "Competencias",
+          "texto": "Se acreditan con certificado en cuatro campos: Desarrollo científico y tecnológico, Arte y comunicación, Servicio a la comunidad y Desarrollo deportivo y corporal."
+        },
+        {
+          "titulo": "Mensajeros de la Paz o Flor de Lis",
+          "texto": "Sobre la bolsa izquierda. La insignia Mensajeros de la Paz aplica a las ramas mayores."
+        },
+        {
+          "titulo": "Scouts del Mundo y Earth Tribe",
+          "texto": "Reconocimientos internacionales que se portan sobre la cinta de matrícula."
+        },
+        {
+          "titulo": "Servicio a la comunidad",
+          "texto": "En la manga derecha, bajo el número de grupo."
+        }
+      ],
+      "llamado": "¿Quieres unirte a una Comunidad de Caminantes?"
+    },
+    "rovers": {
+      "antetitulo": "Clan Rover",
+      "insignia": "compromiso-rovers",
+      "simbolismo": {
+        "titulo": "Simbolismo de la insignia",
+        "texto": "Diseñando nuestro proyecto de vida encontramos apoyo en lo aprendido para decidir el camino hacia nuestras metas. El fin de pista representa la misión cumplida."
+      },
+      "cinta": null,
+      "progresion": "El anillo de progresión va a la izquierda del pecho, bajo la Flor de Lis o Mensajeros de la Paz.",
+      "etapas": [
+        {
+          "nombre": "Campamento en soledad (vigilia)",
+          "insignia": null,
+          "texto": "Primera etapa. Se recibe una horquilla de madera en forma de Y, que se usa como bastón. No lleva insignia en la camisa."
+        },
+        {
+          "nombre": "Navegación",
+          "insignia": "rovers-navegacion",
+          "texto": "Inicio de la aventura tras recibir el llamado: aro rojo con parte de la Rosa de los Vientos y una canoa con sus primeros remos."
+        },
+        {
+          "nombre": "Transformación",
+          "insignia": "rovers-transformacion",
+          "texto": "Se continúa con los proyectos: estrella azul y canoa con un remo al lado. Solo se entrega el centro; el aro se conserva."
+        },
+        {
+          "nombre": "Retribución",
+          "insignia": "rovers-retribucion",
+          "texto": "Último proyecto: estrella roja y canoa con doble remo, que simboliza el trabajo en equipo."
+        },
+        {
+          "nombre": "Rover Baden-Powell",
+          "insignia": "rovers-baden-powell",
+          "texto": "Máximo nivel para educandos, otorgado por el Director Nacional. Círculo rojo con las letras B.P. y guirnalda dorada; sustituye a las insignias de progresión."
+        }
+      ],
+      "otras": [
+        {
+          "titulo": "Charreteras",
+          "texto": "Piezas azul negro con borde amarillo oro, Cruz de Santiago y las letras RS en rojo. Se abotonan en ambas hombreras; 4,5 × 12,5 cm."
+        },
+        {
+          "titulo": "Horquilla",
+          "texto": "Bastón de madera en forma de Y, de unos 80 cm y 4 cm de diámetro, ajustado a la estatura de cada rover."
+        },
+        {
+          "titulo": "Pañoleta Rover B.P.",
+          "texto": "Tela roja con listón amarillo oro en los bordes cortos y la insignia bordada en el vértice. Para eventos especiales."
+        },
+        {
+          "titulo": "Scouts del Mundo y Earth Tribe",
+          "texto": "Sobre la cinta de matrícula."
+        },
+        {
+          "titulo": "Servicio a la comunidad",
+          "texto": "En la manga derecha, bajo el número de grupo."
+        }
+      ],
+      "llamado": "¿Quieres unirte a un Clan Rover?"
+    }
+  },
+  "dirigencia": [
+    {
+      "titulo": "Insignia Región Interamericana",
+      "texto": "En la manga izquierda. Todos los adultos activos tienen derecho a portarla; 7,5 × 8 cm."
+    },
+    {
+      "titulo": "Insignia de Ética",
+      "texto": "Semicírculo verde con contorno morado, la palabra ETHOS y un hacha de doble filo. Sobre la bolsa izquierda, bajo la Flor de Lis."
+    },
+    {
+      "titulo": "Rango de la rama",
+      "texto": "Anillo con la Cruz de Santiago en la hombrera izquierda. El color indica la rama y el cargo: el responsable lleva la mitad en blanco; el asistente, el color completo."
+    },
+    {
+      "titulo": "Insignia de Madera",
+      "texto": "Pañoleta de Gilwell, nudo de Gilwell (cabeza de turco de dos vueltas en cuero) y collar de dos, tres o cuatro cuentas de madera según la calificación obtenida."
+    },
+    {
+      "titulo": "Insignia de compromiso",
+      "texto": "La de la rama en la que sirve, en la bolsa izquierda."
+    }
+  ]
+}

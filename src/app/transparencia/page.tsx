@@ -17,13 +17,13 @@ export default function Transparencia() {
         <div className="space-y-8">
           {anios.map((anio) => (
             <section key={anio} aria-labelledby={`anio-${anio}`}>
-              <h2 id={`anio-${anio}`} className="text-xl font-extrabold text-scout">{anio}</h2>
-              <ul className="mt-3 divide-y divide-black/10 rounded-2xl border border-black/10">
+              <h2 id={`anio-${anio}`} className="titulo-seccion text-3xl">{anio}</h2>
+              <ul className="mt-3 divide-y divide-borde rounded-lg border border-borde">
                 {porAnio.get(anio)!.map((d) => (
                   <li key={d.id} className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                       <span className="font-titulo font-bold">{d.titulo}</span>
-                      {d.vigente && <span className="ml-2"><Etiqueta tono="ok">Más reciente</Etiqueta></span>}
+                      {d.vigente && <span className="ml-2"><Etiqueta tono="lavanda">Más reciente</Etiqueta></span>}
                     </div>
                     <BotonExterno href={d.url} variante="secundario">Descargar PDF</BotonExterno>
                   </li>

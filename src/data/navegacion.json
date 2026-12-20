@@ -1,13 +1,45 @@
 {
   "principal": [
     {
-      "titulo": "Únete",
-      "href": "/unete",
-      "destacado": true
-    },
-    {
-      "titulo": "Grupos",
-      "href": "/grupos"
+      "titulo": "Sobre nosotros",
+      "href": "/nosotros",
+      "hijos": [
+        {
+          "titulo": "Quiénes somos",
+          "href": "/nosotros",
+          "grupo": "Institucional"
+        },
+        {
+          "titulo": "Misión y visión",
+          "href": "/nosotros#mision",
+          "grupo": "Institucional"
+        },
+        {
+          "titulo": "Organización institucional",
+          "href": "/nosotros#estructura",
+          "grupo": "Institucional"
+        },
+        {
+          "titulo": "Transparencia",
+          "href": "/transparencia",
+          "grupo": "Institucional"
+        },
+        {
+          "titulo": "Promesa y Ley Scout",
+          "href": "/nosotros#promesa",
+          "grupo": "Nuestra propuesta"
+        },
+        {
+          "titulo": "Programas",
+          "href": "/programas",
+          "grupo": "Nuestra propuesta"
+        },
+        {
+          "titulo": "Espacio seguro",
+          "href": "/espacio-seguro",
+          "grupo": "Nuestra propuesta"
+        }
+      ]
     },
     {
       "titulo": "Ramas",
@@ -28,60 +60,41 @@
         {
           "titulo": "Rovers",
           "href": "/ramas/rovers"
+        },
+        {
+          "titulo": "Dirigencia",
+          "href": "/ramas/dirigencia"
         }
       ]
     },
     {
-      "titulo": "Calendario",
-      "href": "/calendario"
+      "titulo": "Grupos",
+      "href": "/grupos"
     },
     {
-      "titulo": "Adultos",
-      "href": "/adultos",
-      "hijos": [
-        {
-          "titulo": "Cursos",
-          "href": "/adultos/cursos"
-        },
-        {
-          "titulo": "Ser dirigente",
-          "href": "/adultos/dirigencia"
-        }
-      ]
-    },
-    {
-      "titulo": "Documentos",
-      "href": "/documentos"
-    },
-    {
-      "titulo": "Nosotros",
-      "href": "/nosotros",
-      "hijos": [
-        {
-          "titulo": "Quiénes somos",
-          "href": "/nosotros"
-        },
-        {
-          "titulo": "Espacio seguro",
-          "href": "/espacio-seguro"
-        },
-        {
-          "titulo": "Transparencia",
-          "href": "/transparencia"
-        },
-        {
-          "titulo": "Programas",
-          "href": "/programas"
-        }
-      ]
+      "titulo": "Cursos y certificados",
+      "href": "/adultos/cursos"
     },
     {
       "titulo": "Noticias",
       "href": "/noticias"
     },
     {
+      "titulo": "Calendario",
+      "href": "/calendario"
+    },
+    {
+      "titulo": "Recursos",
+      "href": "/documentos"
+    },
+    {
       "titulo": "Contacto",
       "href": "/contacto"
+    },
+    {
+      "titulo": "Únete",
+      "href": "/unete",
+      "destacado": true
     }
   ],
   "llamadasAccion": [

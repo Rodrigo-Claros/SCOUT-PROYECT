@@ -16,7 +16,7 @@ export default function PaginaCalendario() {
         bajada="Todos los eventos del año por mes. Cada color indica la rama o el tipo de evento." />
       <Seccion>
         {pdf && (
-          <div className="mb-8 flex flex-col gap-3 rounded-2xl bg-scout-claro p-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mb-8 flex flex-col gap-3 rounded-lg bg-scout-claro p-5 sm:flex-row sm:items-center sm:justify-between">
             <p><strong>{pdf.titulo}</strong> en versión imprimible.</p>
             <BotonExterno href={pdf.url}>Descargar PDF</BotonExterno>
           </div>

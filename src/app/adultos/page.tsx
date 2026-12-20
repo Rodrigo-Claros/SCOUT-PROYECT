@@ -17,15 +17,15 @@ export default function Adultos() {
 
       <Seccion titulo="¿Cómo empiezo?" id="empezar">
         <div className="grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl bg-scout-claro p-6">
+          <div className="rounded-lg bg-scout-claro p-6">
             <p className="text-lg">{comoSer?.respuesta ?? "Por confirmar."}</p>
             <div className="mt-5 flex flex-col gap-3 sm:flex-row">
-              <Link href="/grupos" className="btn bg-scout text-white hover:bg-scout-oscuro">Busca un grupo</Link>
-              <Link href="/adultos/cursos" className="btn border-2 border-scout text-scout hover:bg-white">Ver cursos</Link>
+              <Link href="/grupos" className="btn btn-principal">Busca un grupo</Link>
+              <Link href="/adultos/cursos" className="btn btn-secundario">Ver cursos</Link>
             </div>
           </div>
-          <div className="rounded-2xl border border-black/10 p-6">
-            <h3 className="font-titulo text-lg font-bold">Cursos obligatorios</h3>
+          <div className="rounded-lg border border-borde p-6">
+            <h3 className="titulo-bloque">Cursos obligatorios</h3>
             <ul className="mt-3 space-y-2">
               {obligatorios.map((c) => (
                 <li key={c.id} className="flex gap-2"><span className="text-scout" aria-hidden="true">✓</span>{c.nombre}</li>

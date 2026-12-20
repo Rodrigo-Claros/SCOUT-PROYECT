@@ -1,124 +1,200 @@
 "use client";
 
+import Form from "next/form";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import type { ItemMenu, Navegacion } from "@/types";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import type { ItemMenu, Navegacion, RamaMenu } from "@/types";
+import Icono from "./Icono";
+import Insignia from "./Insignia";
 import Logo from "./Logo";
 
-export default function Encabezado({ navegacion, nombre }: { navegacion: Navegacion; nombre: string }) {
-  const [abierto, setAbierto] = useState(false);
-  const [submenu, setSubmenu] = useState<string | null>(null);
+interface Props { navegacion: Navegacion; ramas: RamaMenu[]; nombre: string; telefono: string }
+/** "buscar", "movil" o el href del menú abierto. */
+type Panel = string | null;
+
+/** Versión que marca la sección activa (lee la ruta, va dentro de Suspense). */
+export function EncabezadoConRuta(props: Props) {
+  return <Encabezado {...props} ruta={usePathname()} />;
+}
+
+const sinAncla = (href: string) => href.split("#")[0];
+const esActivo = (item: ItemMenu, ruta?: string) =>
+  !!ruta && [item.href, ...(item.hijos ?? []).map((h) => sinAncla(h.href))].some((h) => ruta === h || ruta.startsWith(`${h}/`));
+
+export default function Encabezado({ navegacion, ramas, nombre, telefono, ruta }: Props & { ruta?: string }) {
+  const [panel, setPanel] = useState<Panel>(null);
+  const ref = useRef<HTMLElement>(null);
   const items = navegacion.principal.filter((i) => !i.destacado);
   const destacado = navegacion.principal.find((i) => i.destacado);
 
-  // Cerrar con Escape.
-  useEffect(() => {
-    const alPresionar = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setAbierto(false);
-        setSubmenu(null);
-      }
-    };
-    window.addEventListener("keydown", alPresionar);
-    return () => window.removeEventListener("keydown", alPresionar);
-  }, []);
+  const cerrar = () => setPanel(null);
+  const alternar = (p: Panel) => setPanel(panel === p ? null : p);
 
-  const cerrar = () => {
-    setAbierto(false);
-    setSubmenu(null);
-  };
+  // Se cierra con Escape (devolviendo el foco a su botón) o al pulsar fuera.
+  useEffect(() => {
+    if (!panel) return;
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      ref.current?.querySelector<HTMLElement>('button[aria-expanded="true"]')?.focus();
+      setPanel(null);
+    };
+    const fuera = (e: PointerEvent) => {
+      if (!ref.current?.contains(e.target as Node)) setPanel(null);
+    };
+    window.addEventListener("keydown", tecla);
+    window.addEventListener("pointerdown", fuera);
+    return () => {
+      window.removeEventListener("keydown", tecla);
+      window.removeEventListener("pointerdown", fuera);
+    };
+  }, [panel]);
+
+  const claseItem = (activo: boolean, abierto = false) =>
+    `flex items-center gap-1.5 border-y-3 border-t-transparent px-3 text-base font-semibold text-white hover:bg-white/12 ${
+      activo || abierto ? "border-b-white" : "border-b-transparent"} ${abierto ? "bg-white/14" : ""}`;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-black/5 bg-white/95 backdrop-blur">
-      <div className="contenedor flex h-16 items-center justify-between gap-4">
-        <Link href="/" onClick={cerrar} className="flex min-h-11 items-center rounded-lg" aria-label={`${nombre}, inicio`}>
-          <Logo nombre={nombre} />
+    <header ref={ref} className="sobre-morado sticky top-0 z-40 bg-scout text-white">
+      <div className="contenedor flex h-16 items-center justify-between gap-4 xl:h-18">
+        <Link href="/" onClick={cerrar} className="flex min-h-11 items-center" aria-label={`${nombre}, inicio`}>
+          <Logo />
         </Link>
 
-        {/* Menú de escritorio */}
-        <nav aria-label="Menú principal" className="hidden lg:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Navegación principal" className="hidden self-stretch xl:block">
+          <ul className="flex h-full">
             {items.map((item) => (
-              <ItemEscritorio key={item.href} item={item} abierto={submenu === item.href}
-                alternar={() => setSubmenu(submenu === item.href ? null : item.href)} cerrar={cerrar} />
+              <li key={item.href} className="flex">
+                {item.hijos ? (
+                  <button type="button" aria-expanded={panel === item.href} onClick={() => alternar(item.href)}
+                    className={claseItem(esActivo(item, ruta), panel === item.href)}>
+                    {item.titulo}
+                    <Icono nombre="abajo" grosor={2.5} className={`size-3.5 ${panel === item.href ? "rotate-180" : ""}`} />
+                  </button>
+                ) : (
+                  <Link href={item.href} onClick={cerrar} aria-current={ruta === item.href ? "page" : undefined}
+                    className={claseItem(esActivo(item, ruta))}>
+                    {item.titulo}
+                  </Link>
+                )}
+                {item.hijos && panel === item.href && (
+                  <div className="absolute inset-x-0 top-full border-b-4 border-scout sobre-blanco bg-white text-tinta shadow-flotante">
+                    {item.href === "/ramas" ? <MenuRamas ramas={ramas} cerrar={cerrar} /> : <MenuGrupos item={item} cerrar={cerrar} />}
+                  </div>
+                )}
+              </li>
             ))}
           </ul>
         </nav>
 
         <div className="flex items-center gap-2">
+          <button type="button" aria-label="Buscar en el sitio" aria-expanded={panel === "buscar"} onClick={() => alternar("buscar")}
+            className="flex size-11 items-center justify-center rounded-sm border border-transparent hover:bg-white/12 xl:border-white/45">
+            <Icono nombre="buscar" grosor={2} className="size-5.5 xl:size-5" />
+          </button>
           {destacado && (
-            <Link href={destacado.href} onClick={cerrar} className="btn bg-scout text-white hover:bg-scout-oscuro">
-              {destacado.titulo}
-            </Link>
+            <Link href={destacado.href} onClick={cerrar} className="btn btn-blanco hidden sm:inline-flex">{destacado.titulo}</Link>
           )}
-          <button
-            type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-scout hover:bg-scout-claro lg:hidden"
-            aria-expanded={abierto}
-            aria-controls="menu-movil"
-            aria-label={abierto ? "Cerrar menú" : "Abrir menú"}
-            onClick={() => setAbierto(!abierto)}
-          >
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
-              {abierto ? <path d="M6 6l12 12M18 6L6 18" /> : <path d="M4 7h16M4 12h16M4 17h16" />}
-            </svg>
+          <button type="button" aria-expanded={panel === "movil"} aria-controls="menu-movil" onClick={() => alternar("movil")}
+            className={`flex min-h-11 items-center gap-2 rounded-sm border border-white/50 px-3 text-base font-bold xl:hidden ${panel === "movil" ? "bg-white/16" : ""}`}>
+            <Icono nombre={panel === "movil" ? "cerrar" : "menu"} grosor={2.2} className="size-5" />
+            {panel === "movil" ? "Cerrar" : "Menú"}
           </button>
         </div>
       </div>
 
-      {/* Menú móvil */}
-      <nav id="menu-movil" aria-label="Menú principal" hidden={!abierto}
-        className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-black/5 bg-white lg:hidden">
-        <ul className="contenedor py-3">
-          {items.map((item) => (
-            <li key={item.href} className="border-b border-black/5 last:border-0">
-              <Link href={item.href} onClick={cerrar}
-                className="flex min-h-12 items-center font-titulo font-bold text-tinta hover:text-scout">
-                {item.titulo}
-              </Link>
-              {item.hijos && (
-                <ul className="mb-2 ml-3 border-l-2 border-scout-claro pl-3">
-                  {item.hijos.filter((h) => h.href !== item.href).map((h) => (
-                    <li key={h.href}>
-                      <Link href={h.href} onClick={cerrar} className="flex min-h-11 items-center text-gris hover:text-scout">
-                        {h.titulo}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
+      {panel === "buscar" && (
+        <div className="absolute inset-x-0 top-full border-b border-borde sobre-blanco bg-white text-tinta shadow-flotante">
+          <Form action="/buscar" role="search" onSubmit={cerrar} className="contenedor flex flex-wrap items-center gap-3 py-4.5">
+            <label htmlFor="q" className="font-bold">Buscar en el sitio</label>
+            <input id="q" name="q" type="search" required autoFocus placeholder="Cursos, manuales, noticias, eventos…"
+              className="campo min-w-0 flex-[1_1_16rem]" />
+            <button type="submit" className="btn btn-principal max-sm:w-full">Buscar</button>
+          </Form>
+        </div>
+      )}
+
+      <nav id="menu-movil" aria-label="Menú principal" hidden={panel !== "movil"}
+        className="sobre-blanco absolute inset-x-0 top-full h-[calc(100dvh-4rem)] overflow-y-auto border-t-4 border-scout-oscuro bg-white px-4 pb-28 pt-2 xl:hidden">
+        <ul>
+          {items.map((item) => <ItemMovil key={item.href} item={item} ruta={ruta} cerrar={cerrar} />)}
         </ul>
+        {destacado && (
+          <Link href={destacado.href} onClick={cerrar} className="btn btn-principal btn-grande mt-5 w-full">Únete a los scouts</Link>
+        )}
+        <a href={`tel:${telefono.replace(/[^+\d]/g, "")}`} className="enlace mt-2 w-full justify-center">Llamar al {telefono}</a>
       </nav>
     </header>
   );
 }
 
-function ItemEscritorio({ item, abierto, alternar, cerrar }:
-  { item: ItemMenu; abierto: boolean; alternar: () => void; cerrar: () => void }) {
-  const clase = "flex min-h-11 items-center gap-1 rounded-full px-3 text-[0.95rem] font-semibold text-tinta hover:bg-scout-claro hover:text-scout";
+function MenuGrupos({ item, cerrar }: { item: ItemMenu; cerrar: () => void }) {
+  const grupos = [...new Set(item.hijos!.map((h) => h.grupo ?? item.titulo))];
+  return (
+    <div className="contenedor grid grid-cols-3 gap-12 py-8">
+      {grupos.map((g) => (
+        <div key={g}>
+          <p className="px-2.5 pb-2 text-sm font-bold uppercase tracking-[0.08em] text-scout-medio">{g}</p>
+          <ul>
+            {item.hijos!.filter((h) => (h.grupo ?? item.titulo) === g).map((h) => (
+              <li key={h.href}>
+                <Link href={h.href} onClick={cerrar}
+                  className="flex min-h-11 items-center rounded-sm px-2.5 text-base font-semibold hover:bg-scout-claro">
+                  {h.titulo}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+      <div className="self-start rounded-lg bg-scout-claro px-6 py-5">
+        <p className="font-titulo text-lg font-bold text-scout font-stretch-[110%]">Un movimiento mundial y voluntario</p>
+        <p className="mt-2 text-base text-gris">De jóvenes y personas adultas, que complementa la educación de la familia y la escuela.</p>
+      </div>
+    </div>
+  );
+}
+
+function MenuRamas({ ramas, cerrar }: { ramas: RamaMenu[]; cerrar: () => void }) {
+  return (
+    <ul className="contenedor grid grid-cols-5 gap-3 py-7">
+      {ramas.map((r) => (
+        <li key={r.href}>
+          <Link href={r.href} onClick={cerrar}
+            className="flex h-full items-center gap-3 rounded-sm px-3 py-3 hover:bg-scout-claro">
+            <Insignia id={r.insignia} className="size-11 object-contain" />
+            <span className="leading-tight">
+              <span className="block font-titulo text-lg font-bold text-scout font-stretch-[110%]">{r.nombre}</span>
+              <span className="text-[0.9375rem] text-gris">{r.detalle}</span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function ItemMovil({ item, ruta, cerrar }: { item: ItemMenu; ruta?: string; cerrar: () => void }) {
+  const [abierto, setAbierto] = useState(false);
+  const clase = "flex min-h-14 w-full items-center justify-between border-b border-borde px-1 text-left font-titulo text-[1.3125rem] font-extrabold text-scout-oscuro font-stretch-[110%]";
   if (!item.hijos) {
     return (
       <li>
-        <Link href={item.href} onClick={cerrar} className={clase}>{item.titulo}</Link>
+        <Link href={item.href} onClick={cerrar} aria-current={ruta === item.href ? "page" : undefined} className={clase}>{item.titulo}</Link>
       </li>
     );
   }
   return (
-    <li className="relative">
-      <button type="button" className={clase} aria-expanded={abierto} onClick={alternar}>
-        {item.titulo}
-        <svg viewBox="0 0 20 20" className={`h-4 w-4 transition-transform ${abierto ? "rotate-180" : ""}`} fill="currentColor" aria-hidden="true">
-          <path d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" />
-        </svg>
+    <li>
+      <button type="button" aria-expanded={abierto} onClick={() => setAbierto(!abierto)} className={clase}>
+        {item.titulo}<span aria-hidden="true" className="text-scout">{abierto ? "−" : "+"}</span>
       </button>
       {abierto && (
-        <ul className="absolute left-0 top-full mt-2 w-56 rounded-2xl border border-black/5 bg-white p-2 shadow-xl">
+        <ul className="my-2 bg-scout-claro px-3 py-1">
           {item.hijos.map((h) => (
             <li key={h.href}>
               <Link href={h.href} onClick={cerrar}
-                className="flex min-h-11 items-center rounded-xl px-3 text-tinta hover:bg-scout-claro hover:text-scout">
+                className="flex min-h-11 items-center font-semibold text-scout underline underline-offset-4">
                 {h.titulo}
               </Link>
             </li>

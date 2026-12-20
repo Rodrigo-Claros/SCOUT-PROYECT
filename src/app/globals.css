@@ -1,64 +1,226 @@
 @import "tailwindcss";
 
+/* Sistema de diseño: morado institucional, sin colores nuevos.
+   Todos los pares de texto cumplen WCAG 2.2 AA. */
 @theme inline {
-  --color-scout: #4b12a3;
-  --color-scout-oscuro: #350c75;
-  --color-scout-claro: #f3eefb;
-  --color-tinta: #1a1a1a;
-  --color-gris: #4a4a55;
-  --font-titulo: var(--font-montserrat);
-  --font-sans: var(--font-source-sans);
+  --color-scout: #4c13a1;          /* principal: barra, botones, enlaces */
+  --color-scout-hover: #3a0e80;
+  --color-scout-oscuro: #2e0b63;   /* títulos, pie, presionado */
+  --color-scout-medio: #7652a8;    /* antetítulos, «En curso» */
+  --color-scout-claro: #f5f3f8;    /* fondos alternos */
+  --color-lavanda: #e9e3f2;        /* etiquetas, iconos */
+  --color-borde: #ddd6e8;
+  --color-control: #8a80a0;        /* borde de campos */
+  --color-neutro: #eeecf0;         /* finalizado, archivo */
+  --color-tinta: #292333;
+  --color-gris: #5e566b;
+  --color-sobre-morado: #e2d6f5;   /* texto secundario sobre morado */
+  --font-titulo: var(--font-archivo), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-source-sans), "Segoe UI", Arial, sans-serif;
+  /* Elevación única: solo para lo que flota (menús, buscador). */
+  --shadow-flotante: 0 16px 32px rgb(46 11 99 / 0.16);
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
 
-body {
-  background: #ffffff;
-  color: var(--color-tinta);
-  font-family: var(--font-source-sans), system-ui, sans-serif;
-}
+  body {
+    background: #ffffff;
+    color: var(--color-tinta);
+    font-family: var(--font-source-sans), "Segoe UI", Arial, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    @media (width >= 64rem) {
+      font-size: 1.125rem;
+    }
+  }
 
-h1, h2, h3, h4 {
-  font-family: var(--font-montserrat), system-ui, sans-serif;
-  text-wrap: balance;
-}
+  h1, h2, h3, h4 {
+    font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+    font-stretch: 108%;
+    text-wrap: balance;
+  }
 
-:focus-visible {
-  outline: 3px solid #4b12a3;
-  outline-offset: 2px;
-}
+  button:not(:disabled), summary, select, [type="checkbox"] {
+    cursor: pointer;
+  }
 
-/* Botones y controles: mínimo 44 px de alto (accesibilidad táctil). */
-@utility btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.625rem 1.25rem;
-  border-radius: 9999px;
-  font-family: var(--font-montserrat), system-ui, sans-serif;
-  font-weight: 700;
-  font-size: 0.95rem;
-  transition: background-color 150ms, color 150ms, box-shadow 150ms;
-}
+  :focus-visible {
+    outline: 3px solid var(--color-scout);
+    outline-offset: 2px;
+  }
 
-@utility contenedor {
-  margin-inline: auto;
-  width: 100%;
-  max-width: 72rem;
-  padding-inline: 1rem;
-  @media (width >= 40rem) {
-    padding-inline: 1.5rem;
+  .sobre-morado :focus-visible {
+    outline-color: #ffffff;
+  }
+  .sobre-blanco :focus-visible {
+    outline-color: var(--color-scout);
   }
 }
 
-/* Leaflet: que el mapa no quede por encima del menú móvil. */
+@layer components {
+  .contenedor {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 86rem;
+    padding-inline: 1rem;
+    @media (width >= 40rem) {
+      padding-inline: 2rem;
+    }
+  }
+
+  /* Títulos: Archivo en su ancho expandido. */
+  .titulo-display, .titulo-pagina, .titulo-seccion, .titulo-bloque {
+    font-family: var(--font-archivo), "Arial Narrow", sans-serif;
+    color: var(--color-scout-oscuro);
+  }
+  .titulo-display {
+    font-stretch: 118%;
+    font-weight: 900;
+    font-size: clamp(3.375rem, 6vw, 5.5rem);
+    line-height: 0.92;
+    letter-spacing: -0.02em;
+  }
+  .titulo-pagina {
+    font-stretch: 118%;
+    font-weight: 900;
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+  .titulo-seccion {
+    font-stretch: 115%;
+    font-weight: 800;
+    font-size: clamp(1.875rem, 3.7vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+  }
+  .titulo-bloque {
+    font-stretch: 108%;
+    font-weight: 800;
+    font-size: 1.25rem;
+    line-height: 1.15;
+  }
+  .antetitulo {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-scout-medio);
+    @media (width >= 64rem) {
+      font-size: 0.9375rem;
+      letter-spacing: 0.12em;
+    }
+  }
+
+  .enlace {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 700;
+    color: var(--color-scout);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    &:hover {
+      color: var(--color-scout-oscuro);
+    }
+  }
+
+  /* Botones: 44 px mínimo, radio de 4 px. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.625rem 1.125rem;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn-grande {
+    padding: 0.8125rem 1.5rem;
+    font-size: 1.125rem;
+  }
+  .btn-principal {
+    background: var(--color-scout);
+    color: #ffffff;
+    &:hover { background: var(--color-scout-hover); }
+    &:active { background: var(--color-scout-oscuro); }
+  }
+  .btn-secundario {
+    background: #ffffff;
+    color: var(--color-scout);
+    border-color: var(--color-scout);
+    &:hover { background: var(--color-scout-claro); }
+    &:active { background: var(--color-lavanda); color: var(--color-scout-oscuro); border-color: var(--color-scout-oscuro); }
+  }
+  .btn-blanco {
+    background: #ffffff;
+    color: var(--color-scout);
+    &:hover { background: var(--color-scout-claro); }
+  }
+  .btn-contorno {
+    background: transparent;
+    color: #ffffff;
+    border-color: #ffffff;
+    &:hover { background: rgb(255 255 255 / 0.14); }
+  }
+
+  .campo {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.625rem 0.875rem;
+    border: 1px solid var(--color-control);
+    border-radius: 4px;
+    background: #ffffff;
+    color: var(--color-tinta);
+    &:focus-visible {
+      border-color: var(--color-scout);
+      outline: 3px solid var(--color-scout);
+      outline-offset: 1px;
+    }
+  }
+
+  .tarjeta {
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    background: #ffffff;
+  }
+
+  /* Filtros en pastilla. */
+  .chip {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.5rem 1rem;
+    border: 1px solid #c9b8ea;
+    border-radius: 99px;
+    background: #ffffff;
+    color: var(--color-scout);
+    font-weight: 700;
+    font-size: 1rem;
+    white-space: nowrap;
+    &:hover { border-color: var(--color-scout); }
+    &[aria-pressed="true"] { background: var(--color-scout); border-color: var(--color-scout); color: #ffffff; }
+    &:disabled { cursor: not-allowed; border-color: var(--color-borde); color: var(--color-gris); background: var(--color-neutro); }
+  }
+}
+
+/* Leaflet: que el mapa no quede por encima del menú. */
 .leaflet-container {
   z-index: 0;
-  font-family: var(--font-source-sans), system-ui, sans-serif;
+  font-family: var(--font-source-sans), "Segoe UI", Arial, sans-serif;
 }
 
 @media (prefers-reduced-motion: reduce) {

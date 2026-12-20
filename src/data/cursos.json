@@ -7,7 +7,13 @@
     "obligatorio": true,
     "otorga": null,
     "requisitos": [],
-    "participantes2025": 135
+    "participantes2025": 135,
+    "tipo": "Requisito",
+    "descripcion": "Obligatorio para todas las personas adultas del movimiento.",
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": "https://forms.gle/jzmfxT5ZaCgsSSXZ6",
+    "destacado": true
   },
   {
     "id": "a-salvo-del-peligro",
@@ -17,7 +23,13 @@
     "obligatorio": true,
     "otorga": "Diploma de la Oficina Scout Interamericana",
     "requisitos": [],
-    "participantes2025": null
+    "participantes2025": null,
+    "tipo": null,
+    "descripcion": null,
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": null,
+    "destacado": false
   },
   {
     "id": "introductorio",
@@ -27,7 +39,14 @@
     "obligatorio": true,
     "otorga": null,
     "requisitos": [],
-    "participantes2025": 11
+    "participantes2025": 11,
+    "tipo": "Nivel Introductorio",
+    "descripcion": "Primer nivel de formación de adultos. Obligatorio junto con Ley Crecer Juntos.",
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": null,
+    "destacado": true,
+    "nota": "El formulario publicado (forms.gle/U96WfaYjJqXmc8Lj9) ya no existe: pedir el nuevo."
   },
   {
     "id": "basico",
@@ -39,7 +58,14 @@
     "requisitos": [
       "Constancia de aprobación del curso introductorio"
     ],
-    "participantes2025": 60
+    "participantes2025": 60,
+    "tipo": "Nivel Básico",
+    "descripcion": "Requiere la constancia de aprobación del Nivel Introductorio.",
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": null,
+    "destacado": true,
+    "nota": "El formulario publicado (forms.gle/edb8eAec56WvaT1d6) ya no existe: pedir el nuevo."
   },
   {
     "id": "intermedio",
@@ -51,7 +77,13 @@
     "requisitos": [
       "Curso básico aprobado"
     ],
-    "participantes2025": 58
+    "participantes2025": 58,
+    "tipo": null,
+    "descripcion": null,
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": null,
+    "destacado": false
   },
   {
     "id": "avanzado",
@@ -63,7 +95,13 @@
     "requisitos": [
       "Curso intermedio aprobado"
     ],
-    "participantes2025": 74
+    "participantes2025": 74,
+    "tipo": null,
+    "descripcion": null,
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": null,
+    "destacado": false
   },
   {
     "id": "aplicativo",
@@ -76,7 +114,13 @@
       "Curso avanzado aprobado",
       "Seguimiento con Asesor Personal de Formación (APF)"
     ],
-    "participantes2025": null
+    "participantes2025": null,
+    "tipo": null,
+    "descripcion": null,
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": null,
+    "destacado": false
   },
   {
     "id": "actualizacion-im",
@@ -88,6 +132,12 @@
     "requisitos": [
       "Certificado válido desde 2014"
     ],
-    "participantes2025": null
+    "participantes2025": null,
+    "tipo": "Actualización",
+    "descripcion": "Para personas con certificados emitidos desde 2014 a la fecha.",
+    "estado": null,
+    "fecha": null,
+    "inscripcionUrl": "https://forms.gle/FXnqjQxRP9XdFtS78",
+    "destacado": true
   }
 ]

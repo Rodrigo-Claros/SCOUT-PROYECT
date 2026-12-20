@@ -1,42 +1,44 @@
 import type { Metadata } from "next";
-import { Cabecera, Etiqueta, Seccion } from "@/components/ui";
+import { Cabecera, Seccion } from "@/components/ui";
 import { getNoticias } from "@/lib/data";
-import { formatFecha } from "@/lib/formato";
+import { formatFecha, resumenLegible } from "@/lib/formato";
 import type { Noticia } from "@/types";
 
 export const metadata: Metadata = { title: "Noticias", description: "Noticias, convocatorias y publicaciones de la asociación." };
 
-const TIPO: Record<Noticia["tipo"], { texto: string; tono: "scout" | "aviso" | "neutro" }> = {
-  noticia: { texto: "Noticia", tono: "scout" },
-  convocatoria: { texto: "Convocatoria", tono: "aviso" },
-  documento: { texto: "Documento", tono: "neutro" },
-};
+const TIPO: Record<Noticia["tipo"], string> = { noticia: "Noticia", convocatoria: "Convocatoria", documento: "Publicación" };
 
 export default function Noticias() {
-  const noticias = getNoticias();
+  const porAnio = Map.groupBy(getNoticias(), (n) => n.fecha.slice(0, 4));
   return (
     <>
       <Cabecera etiqueta="Noticias" titulo="Lo que pasa en el movimiento"
-        bajada="Noticias, convocatorias y documentos publicados por la asociación." />
+        bajada="Noticias, convocatorias y documentos publicados por la asociación, del más reciente al más antiguo." />
       <Seccion>
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {noticias.map((n) => (
-            <li key={n.id}>
-              <article className="flex h-full flex-col rounded-2xl border border-black/10 p-5">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Etiqueta tono={TIPO[n.tipo].tono}>{TIPO[n.tipo].texto}</Etiqueta>
-                  <time dateTime={n.fecha} className="text-sm text-gris">{formatFecha(n.fecha)}</time>
-                </div>
-                <h2 className="mt-3 font-titulo text-lg font-bold leading-snug">{n.titulo}</h2>
-                {n.resumen && <p className="mt-2 line-clamp-3 text-gris">{n.resumen}</p>}
-                <a href={n.urlOriginal} target="_blank" rel="noopener noreferrer"
-                  className="mt-auto inline-flex min-h-11 items-center pt-3 font-bold text-scout underline-offset-4 hover:underline">
-                  Leer más<span className="sr-only">: {n.titulo} (se abre en otra pestaña)</span>
-                </a>
-              </article>
-            </li>
+        <div className="space-y-12">
+          {[...porAnio].map(([anio, noticias]) => (
+            <section key={anio} aria-labelledby={`anio-${anio}`} className="grid gap-x-12 border-t-2 border-scout lg:grid-cols-[10rem_1fr]">
+              <h2 id={`anio-${anio}`} className="titulo-seccion pb-2 pt-4">{anio}</h2>
+              <ul>
+                {noticias.map((n) => (
+                  <li key={n.id} className="border-b border-borde py-5">
+                    <article>
+                      <p className="text-sm font-bold uppercase tracking-[0.04em] text-scout-medio">
+                        {TIPO[n.tipo]} · <time dateTime={n.fecha}>{formatFecha(n.fecha)}</time>
+                      </p>
+                      <h3 className="titulo-bloque mt-1 text-[1.375rem]">
+                        <a href={n.urlOriginal} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                          {n.titulo} <span aria-hidden="true">↗</span><span className="sr-only">(se abre en otra pestaña)</span>
+                        </a>
+                      </h3>
+                      {resumenLegible(n.resumen) && <p className="mt-2 line-clamp-3 max-w-[75ch] text-gris">{n.resumen}</p>}
+                    </article>
+                  </li>
+                ))}
+              </ul>
+            </section>
           ))}
-        </ul>
+        </div>
       </Seccion>
     </>
   );

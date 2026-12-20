@@ -10,7 +10,7 @@ export default function Grupos() {
   const { distritos } = getEstructura();
   return (
     <>
-      <Cabecera etiqueta="Directorio" titulo="Busca tu grupo"
+      <Cabecera etiqueta="Directorio" ruta={[{ titulo: "Grupos" }]} titulo="Busca tu grupo"
         bajada={`${grupos.length} grupos activos en ${distritos.length} distritos. Encuentra el más cercano y visítalo en su día de reunión.`} />
       <Seccion>
         <DirectorioGrupos grupos={grupos} departamentos={getDepartamentos()} distritos={distritos} />
