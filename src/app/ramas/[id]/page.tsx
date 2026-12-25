@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FotosEspacio, NoticiasEspacio } from "@/components/ContenidoEspacio";
 import Insignia from "@/components/Insignia";
 import PortadaRama from "@/components/PortadaRama";
 import { Etiqueta, ListaDistintivos, Llamado, Seccion, TarjetaEvento } from "@/components/ui";
 import { UniformeDeRama } from "@/components/UniformeInteractivo";
-import { getCategoriasEventos, getDocumentos, getEventos, getFoto, getRama, getRamas, getUniforme } from "@/lib/data";
+import { getEventosSitio } from "@/lib/contenido";
+import { getCategoriasEventos, getDocumentos, getFoto, getRama, getRamas, getUniforme } from "@/lib/data";
+
+// Contenido editable desde el panel: tras publicar o aprobar, la primera visita espera la versión
+// nueva en vez de recibir una versión provisional mientras se regenera (Partial Prefetching).
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return getRamas().map((r) => ({ id: r.id }));
@@ -22,7 +28,7 @@ export default async function PaginaRama({ params }: PageProps<"/ramas/[id]">) {
 
   const { ramas, fuente } = getUniforme();
   const u = ramas[rama.id];
-  const eventos = getEventos({ categoria: rama.id });
+  const eventos = await getEventosSitio({ categoria: rama.id });
   const categoria = getCategoriasEventos().find((c) => c.id === rama.id);
   const manual = getDocumentos({ categoria: "uniforme-y-marca", soloVigentes: true }).find((d) => d.serie === "manual-uniforme");
 
@@ -98,6 +104,9 @@ export default async function PaginaRama({ params }: PageProps<"/ramas/[id]">) {
           </div>
         </Seccion>
       )}
+
+      <NoticiasEspacio espacioId={rama.id} nombre={rama.nombre} />
+      <FotosEspacio espacioId={rama.id} nombre={rama.nombre} fondo="lavanda" />
 
       <Llamado titulo={u.llamado}>
         <Link href="/unete" className="btn btn-blanco btn-grande">Cómo unirse</Link>

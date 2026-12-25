@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { LogoApartado, temaApartado } from "@/components/Apartado";
+import { NoticiasEspacio } from "@/components/ContenidoEspacio";
+import FotoGaleria from "@/components/FotoGaleria";
 import Foto from "@/components/Foto";
-import { Migas } from "@/components/ui";
-import { getApartado, getApartados } from "@/lib/data";
+import { Migas, TarjetaEvento } from "@/components/ui";
+import { getFotosDestacadas, getProximosDelEspacio } from "@/lib/contenido";
+import { getApartado, getApartados, getCategoriasEventos } from "@/lib/data";
+
+// Contenido editable desde el panel: tras publicar o aprobar, la primera visita espera la versión
+// nueva en vez de recibir una versión provisional mientras se regenera (Partial Prefetching).
+export const ensureStatic = "navigation";
 
 export function generateStaticParams() {
   return getApartados().map((a) => ({ id: a.id }));
@@ -31,6 +38,10 @@ export default async function PaginaApartado({ params }: PageProps<"/apartados/[
   if (!a) notFound();
   const { quienes, iniciativas, galeria, identidad } = a;
   const tonos = ["bg-[#e6d9f2]", "bg-[#f8dcc8]"];
+  // Lo que la organización publica desde el panel (el id del apartado es el de su espacio).
+  const fotosPanel = await getFotosDestacadas(a.id, 5);
+  const categoria = getCategoriasEventos().find((c) => c.id === "red-jovenes");
+  const proximos = await getProximosDelEspacio(a.id);
 
   return (
     <div style={temaApartado(a.tema)}>
@@ -109,7 +120,12 @@ export default async function PaginaApartado({ params }: PageProps<"/apartados/[
             <a href={a.album.url} target="_blank" rel="noopener noreferrer" className="enlace text-(--ap-marca)">{galeria.enlace}{FLECHA}{NUEVA}</a>
           </div>
           <ul className="grid auto-rows-[8rem] grid-cols-2 gap-1.5 lg:auto-rows-[13.75rem] lg:grid-cols-4 lg:gap-2">
-            {a.fotos.galeria.map((f, i) => (
+            {fotosPanel.length > 0 && fotosPanel.map((f, i) => (
+              <li key={f.id} className={i === 0 ? "col-span-2 row-span-2" : ""}>
+                <FotoGaleria imagen={f} sizes={i === 0 ? "50vw" : "25vw"} className="size-full rounded-sm" />
+              </li>
+            ))}
+            {fotosPanel.length === 0 && a.fotos.galeria.map((f, i) => (
               <li key={f.etiqueta} className={`relative ${i === 0 ? "col-span-2 row-span-2" : ""}`}>
                 <Foto foto={f} describir tono={tonos[i % 2]} sizes={i === 0 ? "50vw" : "25vw"} className="absolute inset-0 rounded-sm" />
               </li>
@@ -117,6 +133,19 @@ export default async function PaginaApartado({ params }: PageProps<"/apartados/[
           </ul>
         </div>
       </section>
+
+      {proximos.length > 0 && (
+        <section aria-labelledby="eventos-apartado" className="bg-(--ap-suave)">
+          <div className="contenedor py-10 lg:py-18">
+            <Encabezado id="eventos-apartado" antetitulo="Calendario" titulo="Próximas actividades" />
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              {proximos.map((e) => <TarjetaEvento key={e.id} evento={e} categoria={categoria} conAnio />)}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <NoticiasEspacio espacioId={a.id} nombre={a.nombre} />
 
       {/* Identidad visual */}
       <section aria-labelledby="identidad" className="bg-(--ap-suave)">

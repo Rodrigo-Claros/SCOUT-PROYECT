@@ -29,11 +29,14 @@ export const esRol = (valor: unknown): valor is Rol => ROLES.includes(valor as R
 /** El rol y el tipo de espacio deben coincidir: un coordinador va con una rama, etc. */
 export const espacioCorrespondeARol = (rol: Rol, tipo: TipoEspacio) => DATOS_ROL[rol].tipoEspacio === tipo;
 
-export type Modulo = "dashboard" | "usuarios" | "cuenta";
+export type Modulo = "dashboard" | "usuarios" | "cuenta" | "publicaciones" | "calendario" | "galeria";
 
 const MODULOS: Record<Modulo, readonly Rol[]> = {
   dashboard: ROLES,
   cuenta: ROLES,
+  publicaciones: ROLES,
+  calendario: ROLES,
+  galeria: ROLES,
   usuarios: ["admin_nacional"],
 };
 
@@ -62,4 +65,45 @@ export function destinoSeguro(siguiente: unknown): string {
   if (!/^\/admin(\/[A-Za-z0-9\-_/]*)?(\?[A-Za-z0-9\-_=&%]*)?$/.test(siguiente)) return "/admin";
   if (siguiente.includes("//") || siguiente.startsWith("/admin/ingresar") || siguiente.startsWith("/admin/salir")) return "/admin";
   return siguiente;
+}
+
+// ── Contenido (publicaciones y eventos) ─────────────────────────────────────────────
+// Mismas reglas que las políticas RLS de supabase/migrations/*_contenido.sql.
+
+export const ESTADOS_CONTENIDO = ["borrador", "en_revision", "programado", "publicado", "rechazado", "archivado"] as const;
+export type EstadoContenido = (typeof ESTADOS_CONTENIDO)[number];
+export interface ContenidoPermisos { espacio_id: string; estado: EstadoContenido }
+
+/** Programada cuya hora ya pasó: para el público ya está publicada. */
+export function estadoVisible(estado: EstadoContenido, publicadoEn: string | null, ahora = new Date()) {
+  return estado === "programado" && publicadoEn && new Date(publicadoEn) <= ahora ? "publicado" : estado;
+}
+
+/** Quien no es admin edita borradores, lo que está en revisión y lo rechazado (vuelve a revisión). */
+export const puedeEditarContenido = (perfil: PerfilPermisos, c: ContenidoPermisos) =>
+  puedePublicar(perfil) || (gestionaEspacio(perfil, c.espacio_id) && ["borrador", "en_revision", "rechazado"].includes(c.estado));
+
+export const puedeEliminarContenido = (perfil: PerfilPermisos, c: ContenidoPermisos) =>
+  puedePublicar(perfil) || (gestionaEspacio(perfil, c.espacio_id) && ["borrador", "rechazado"].includes(c.estado));
+
+/** Cancelar un evento publicado avisa a las familias: lo puede hacer su propio espacio. */
+export const puedeCancelarEvento = (perfil: PerfilPermisos, e: ContenidoPermisos & { cancelado: boolean }) =>
+  gestionaEspacio(perfil, e.espacio_id) && e.estado === "publicado" && !e.cancelado;
+
+// ── Galería ─────────────────────────────────────────────────────────────────────────
+
+export type EstadoFoto = "pendiente" | "aprobada" | "rechazada";
+
+export const puedeEditarFoto = (perfil: PerfilPermisos, f: { espacio_id: string; estado: EstadoFoto }) =>
+  puedePublicar(perfil) || (gestionaEspacio(perfil, f.espacio_id) && f.estado !== "aprobada");
+
+export const puedeEliminarFoto = puedeEditarFoto;
+
+/** Una foto solo se aprueba con la revisión de privacidad completa (igual que el check de la base). */
+export function revisionFotoCompleta(r: { politicaRevisada: boolean; menoresIdentificables: boolean; consentimientoConfirmado: boolean }) {
+  if (!r.politicaRevisada) return "Confirma que revisaste la foto según la política de protección.";
+  if (r.menoresIdentificables && !r.consentimientoConfirmado) {
+    return "Aparecen menores identificables: confirma que hay autorización de sus familias o no la apruebes.";
+  }
+  return null;
 }

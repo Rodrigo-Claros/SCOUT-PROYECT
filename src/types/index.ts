@@ -56,7 +56,15 @@ export interface Evento {
   fechaInicio: string | null; fechaFin: string | null; anio?: number;   // ISO YYYY-MM-DD
   categoria: CategoriaEventoId; ambito: "nacional" | "internacional";
   lugar: string | null; descripcion: string | null; inscripcionUrl: string | null; fuente: string;
+  // Solo los eventos publicados desde el panel:
+  cancelado?: boolean; motivoCancelacion?: string | null;
+  horario?: string | null;                 // "8:00 a. m. a 12:00 m."
+  inscripcion?: { detalle: string | null; hasta: string | null; cupos: number | null } | null;
+  imagen?: ImagenPublica | null;
+  espacioId?: string;
 }
+/** Foto aprobada en la galería del panel (ya optimizada en WebP). */
+export interface ImagenPublica { src: string; mini: string; alt: string; ancho: number; alto: number }
 export interface CategoriaEvento { id: CategoriaEventoId; nombre: string; color: string }
 
 export interface Curso {
@@ -121,8 +129,12 @@ export interface CategoriaDocumento { id: CategoriaDocumentoId; nombre: string; 
 
 export interface Noticia {
   id: string; slug: string; titulo: string; fecha: string;
-  tipo: "noticia" | "documento" | "convocatoria"; categorias: (string | undefined)[];
+  tipo: "noticia" | "documento" | "convocatoria" | "comunicado" | "cronica"; categorias: (string | undefined)[];
   resumen: string | null; imagen: string | null; urlOriginal: string;
+  /** Publicada desde el panel: se lee en el sitio (/noticias/[slug]), no en el sitio anterior. */
+  interna?: boolean;
+  portada?: ImagenPublica | null;
+  espacioId?: string;
 }
 
 export interface Programa { id: string; nombre: string; descripcion: string; contacto: string | null }

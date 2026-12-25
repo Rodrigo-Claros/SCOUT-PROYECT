@@ -29,7 +29,7 @@ export default function PiePagina({ organizacion: org, navegacion }: { organizac
         <div>
           <h2 className="font-sans text-base font-bold text-white">El portal</h2>
           <ul className="mt-2">
-            {navegacion.principal.map((i) => (
+            {navegacion.principal.flatMap((i) => i.href === "/noticias" ? [i, { titulo: "Galería", href: "/galeria" }] : [i]).map((i) => (
               <li key={i.href}><Link href={i.href} className={enlace}>{i.titulo}</Link></li>
             ))}
           </ul>

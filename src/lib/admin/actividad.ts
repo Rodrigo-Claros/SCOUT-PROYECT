@@ -13,10 +13,13 @@ const ENTIDADES: Record<string, string> = {
   cursos: "el curso",
   inscripciones: "una inscripción",
   perfiles: "la cuenta de",
+  albumes: "el álbum",
+  fotos: "la foto",
 };
 
 const ESTADOS: Record<string, string> = {
-  borrador: "Borrador", en_revision: "En revisión", publicado: "Publicado", rechazado: "Rechazado", archivado: "Archivado",
+  borrador: "Borrador", en_revision: "Pendiente de aprobación", programado: "Programado", publicado: "Publicado",
+  rechazado: "Rechazado", archivado: "Archivado", pendiente: "Por revisar", aprobada: "Publicada", rechazada: "No aprobada",
   proximamente: "Próximamente", abierto: "Abierto", en_curso: "En curso", finalizado: "Finalizado",
   recibida: "Recibida", aceptada: "Aceptada", en_espera: "En espera", cancelada: "Cancelada",
 };
@@ -41,6 +44,8 @@ export function describirActividad(a: FilaActividad): { quien: string; que: stri
     case "activar": return { quien, que: `activó ${objeto}` };
     case "desactivar": return { quien, que: `desactivó ${objeto}` };
     case "cambiar_rol": return { quien, que: `cambió el rol o el espacio de ${objeto}` };
+    case "cancelar": return { quien, que: `canceló ${objeto}` };
+    case "subir_fotos": return { quien, que: `subió ${leer(a.detalle, "cantidad") ?? "varias"} fotos a ${titulo === "imágenes sueltas" ? "la galería" : `el álbum «${titulo}»`}` };
     case "cambiar_estado":
       return { quien, que: `cambió ${objeto} a «${estado ? ESTADOS[estado] ?? estado : "otro estado"}»` };
     default: return { quien, que: `${a.accion.replaceAll("_", " ")} (${objeto})` };

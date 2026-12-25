@@ -107,3 +107,8 @@ export const normalizar = (t: string) =>
 export const NOMBRE_RED: Record<string, string> = {
   facebook: "Facebook", instagram: "Instagram", x: "X (Twitter)", tiktok: "TikTok", youtube: "YouTube",
 };
+
+/** Etiqueta de cada tipo de noticia (las del sitio anterior y las del panel). */
+export const TIPO_NOTICIA = {
+  noticia: "Noticia", documento: "Publicación", convocatoria: "Convocatoria", comunicado: "Comunicado", cronica: "Crónica",
+} as const;

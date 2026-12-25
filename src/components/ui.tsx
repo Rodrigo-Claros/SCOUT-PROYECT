@@ -127,18 +127,29 @@ export function MosaicoPdf() {
 
 export function TarjetaEvento({ evento, categoria, conAnio = false }:
   { evento: Evento; categoria?: CategoriaEvento; conAnio?: boolean }) {
+  const cancelado = evento.cancelado;
+  const insc = evento.inscripcion;
   return (
-    <article className="tarjeta flex gap-3.5 p-5">
+    <article id={evento.id} className={`tarjeta flex scroll-mt-24 gap-3.5 p-5 ${cancelado ? "bg-neutro" : ""}`}>
       <PuntoColor color={categoria?.color ?? "#8a80a0"} className="mt-1.5 size-3.5" />
       <div className="min-w-0">
-        <h3 className="titulo-bloque">{evento.titulo}</h3>
+        {cancelado && <p className="mb-1.5"><Etiqueta tono="pendiente">Cancelado</Etiqueta></p>}
+        <h3 className={`titulo-bloque ${cancelado ? "text-gris line-through decoration-2" : ""}`}>{evento.titulo}</h3>
         <p className="mt-1.5 font-semibold">
           {evento.fechaInicio ? formatRango(evento.fechaInicio, evento.fechaFin, conAnio) : `Fechas por confirmar${evento.anio ? ` · ${evento.anio}` : ""}`}
+          {evento.horario && ` · ${evento.horario}`}
           {evento.lugar && ` · ${evento.lugar}`}
         </p>
         {categoria && <p className="text-base text-gris">{categoria.nombre}</p>}
-        {evento.descripcion && <p className="mt-2 text-base text-gris">{evento.descripcion}</p>}
-        {evento.inscripcionUrl && <div className="mt-3"><BotonExterno href={evento.inscripcionUrl}>Inscríbete</BotonExterno></div>}
+        {cancelado && evento.motivoCancelacion && <p className="mt-2 text-base font-semibold text-scout-oscuro">Motivo: {evento.motivoCancelacion}</p>}
+        {evento.descripcion && <p className="mt-2 whitespace-pre-line text-base text-gris">{evento.descripcion}</p>}
+        {insc && !cancelado && (
+          <p className="mt-2 text-base">
+            <strong>Inscripción:</strong>{" "}
+            {[insc.detalle, insc.hasta && `hasta el ${formatRango(insc.hasta, null, true)}`, insc.cupos && `${insc.cupos} cupos`].filter(Boolean).join(" · ")}
+          </p>
+        )}
+        {evento.inscripcionUrl && !cancelado && <div className="mt-3"><BotonExterno href={evento.inscripcionUrl}>Inscríbete</BotonExterno></div>}
       </div>
     </article>
   );

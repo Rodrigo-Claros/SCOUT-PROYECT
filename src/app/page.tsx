@@ -2,16 +2,18 @@ import Link from "next/link";
 import Biblioteca from "@/components/Biblioteca";
 import Certificados from "@/components/Certificados";
 import CursosDestacados from "@/components/CursosDestacados";
+import EnlaceNoticia from "@/components/EnlaceNoticia";
 import EventosDestacados from "@/components/EventosDestacados";
 import { TarjetaApartado } from "@/components/Apartado";
 import Foto from "@/components/Foto";
+import FotoGaleria from "@/components/FotoGaleria";
 import Icono, { CirculoIcono, type NombreIcono } from "@/components/Icono";
 import { Seccion, TarjetaRama } from "@/components/ui";
 import {
-  getApartados, getCategoriasDocumentos, getCertificados, getCursos, getDocumentos, getEstadisticas, getFoto, getMenuRamas, getNoticias, getOrganizacion,
+  getApartados, getCategoriasDocumentos, getCertificados, getCursos, getDocumentos, getEstadisticas, getFoto, getMenuRamas, getOrganizacion,
 } from "@/lib/data";
-import { formatFecha, resumenLegible } from "@/lib/formato";
-import type { Noticia } from "@/types";
+import { getFotosDestacadas, getNoticiasSitio } from "@/lib/contenido";
+import { formatFecha, resumenLegible, TIPO_NOTICIA as TIPO } from "@/lib/formato";
 
 const ACCESOS: { para: string; titulo: string; href: string; icono: NombreIcono }[] = [
   { para: "Familias y jóvenes", titulo: "Cómo inscribirse", href: "/unete", icono: "inscripcion" },
@@ -31,14 +33,15 @@ const CAMINOS: { titulo: string; sub: string; href: string; icono: NombreIcono }
   { titulo: "Quiero ser dirigente voluntario", sub: "Formación UScout y cómo apoyar a un grupo", href: "/adultos/dirigencia", icono: "servicio" },
 ];
 const GALERIA = ["galeria-campamento", "galeria-excursion", "galeria-servicio", "galeria-formacion", "galeria-convivencia"] as const;
-const TIPO: Record<Noticia["tipo"], string> = { noticia: "Noticia", documento: "Publicación", convocatoria: "Convocatoria" };
 const TONOS = ["bg-[#cfc5de]", "bg-[#c3b7d7]"];
 
-export default function Inicio() {
+export default async function Inicio() {
   const org = getOrganizacion();
   const est = getEstadisticas();
   const fotosRamas = [getFoto("rama-manada"), getFoto("rama-scouts"), getFoto("rama-caminantes"), getFoto("rama-rovers"), getFoto("rama-dirigencia")];
-  const [principal, ...resto] = getNoticias();
+  const [principal, ...resto] = await getNoticiasSitio();
+  // Fotos aprobadas en la galería del panel; mientras no haya, se ven las ilustraciones de siempre.
+  const fotosGaleria = await getFotosDestacadas(undefined, 5);
   const recientes = resto.slice(0, 3);
   const archivo = resto.slice(3, 6);
 
@@ -145,32 +148,39 @@ export default function Inicio() {
       <Seccion id="noticias" fondo="lavanda" etiqueta="Noticias y comunicados" titulo="Lo más reciente" accion={{ texto: "Todas las publicaciones", href: "/noticias" }}>
         <div className="grid gap-x-12 gap-y-9 lg:grid-cols-[1.75fr_1fr]">
           <article>
-            <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-[#cfc5de] text-scout">
-              <Icono nombre="noticias" grosor={1} className="size-24 opacity-60 lg:size-32" />
-            </div>
+            {principal.portada ? (
+              <FotoGaleria imagen={principal.portada} sizes="(width >= 64rem) 55vw, 100vw" className="aspect-video w-full rounded-lg" />
+            ) : (
+              <div className="relative flex aspect-video items-center justify-center overflow-hidden rounded-lg bg-[#cfc5de] text-scout">
+                <Icono nombre="noticias" grosor={1} className="size-24 opacity-60 lg:size-32" />
+              </div>
+            )}
             <p className="mt-4.5 flex flex-wrap items-center gap-3 text-[0.9375rem]">
               <span className="rounded-sm bg-scout px-2.5 py-0.5 font-bold text-white">{TIPO[principal.tipo]}</span>
               <time dateTime={principal.fecha} className="font-semibold text-gris">{formatFecha(principal.fecha)}</time>
             </p>
             <h3 className="titulo-bloque mt-3 text-[1.625rem] lg:text-[2.5rem]">{principal.titulo}</h3>
             {resumenLegible(principal.resumen) && <p className="mt-3 max-w-[60ch] text-gris">{principal.resumen}</p>}
-            <a href={principal.urlOriginal} target="_blank" rel="noopener noreferrer" className="enlace mt-1">
-              Leer más<span className="sr-only">: {principal.titulo} (se abre en otra pestaña)</span> <span aria-hidden="true">↗</span>
-            </a>
+            <EnlaceNoticia noticia={principal} className="enlace mt-1">
+              Leer más<span className="sr-only">: {principal.titulo}</span>{!principal.interna && <span aria-hidden="true"> ↗</span>}
+            </EnlaceNoticia>
           </article>
           <ul>
             {recientes.map((n) => (
               <li key={n.id} className="border-b border-borde first:border-t lg:first:border-t-0">
-                <a href={n.urlOriginal} target="_blank" rel="noopener noreferrer" className="group flex gap-4.5 py-5">
-                  <span className="flex h-20 w-24 shrink-0 items-center justify-center rounded-sm bg-[#cfc5de] text-scout sm:h-25 sm:w-33">
-                    <Icono nombre={n.tipo === "documento" ? "documento" : "noticias"} grosor={1.2} className="size-10 opacity-70" />
-                  </span>
+                <EnlaceNoticia noticia={n} className="group flex gap-4.5 py-5">
+                  {n.portada ? (
+                    <FotoGaleria imagen={{ ...n.portada, src: n.portada.mini }} sizes="132px" className="h-20 w-24 shrink-0 rounded-sm sm:h-25 sm:w-33" />
+                  ) : (
+                    <span className="flex h-20 w-24 shrink-0 items-center justify-center rounded-sm bg-[#cfc5de] text-scout sm:h-25 sm:w-33">
+                      <Icono nombre={n.tipo === "documento" ? "documento" : "noticias"} grosor={1.2} className="size-10 opacity-70" />
+                    </span>
+                  )}
                   <span>
                     <span className="block text-sm font-bold uppercase tracking-[0.04em] text-scout-medio">{TIPO[n.tipo]} · {formatFecha(n.fecha)}</span>
                     <span className="titulo-bloque mt-1 block font-bold group-hover:underline">{n.titulo}</span>
-                    <span className="sr-only">(se abre en otra pestaña)</span>
                   </span>
-                </a>
+                </EnlaceNoticia>
               </li>
             ))}
           </ul>
@@ -178,17 +188,19 @@ export default function Inicio() {
         <div className="tarjeta mt-9 flex flex-wrap items-center gap-x-7 gap-y-1 px-5.5 py-3">
           <h3 className="flex items-center gap-2.5 font-sans text-lg font-bold text-scout-oscuro"><Icono nombre="archivo" grosor={2} className="size-5 text-scout" />Archivo histórico</h3>
           {archivo.map((n) => (
-            <a key={n.id} href={n.urlOriginal} target="_blank" rel="noopener noreferrer" className="enlace text-base font-normal">
-              {n.titulo}<span className="sr-only"> (se abre en otra pestaña)</span>
-            </a>
+            <EnlaceNoticia key={n.id} noticia={n} className="enlace text-base font-normal">{n.titulo}</EnlaceNoticia>
           ))}
           <Link href="/noticias" className="enlace text-base lg:ml-auto">Explorar el archivo <span aria-hidden="true">→</span></Link>
         </div>
       </Seccion>
 
-      <Seccion id="galeria" etiqueta="Galería de actividades" titulo="Así vivimos el escultismo">
+      <Seccion id="galeria" etiqueta="Galería de actividades" titulo="Así vivimos el escultismo"
+        accion={fotosGaleria.length ? { texto: "Ver la galería", href: "/galeria" } : undefined}>
         <div className="grid auto-rows-[8rem] grid-cols-2 gap-1.5 lg:auto-rows-[13.75rem] lg:grid-cols-4 lg:gap-2">
-          {GALERIA.map((id, i) => (
+          {fotosGaleria.length > 0 ? fotosGaleria.map((f, i) => (
+            <FotoGaleria key={f.id} imagen={f} sizes={i === 0 ? "50vw" : "25vw"}
+              className={`size-full rounded-sm ${i === 0 ? "col-span-2 row-span-2" : ""}`} />
+          )) : GALERIA.map((id, i) => (
             <Foto key={id} foto={getFoto(id)} tono={TONOS[i % 3 === 1 ? 1 : 0]} sizes={i === 0 ? "50vw" : "25vw"}
               className={`relative rounded-sm ${i === 0 ? "col-span-2 row-span-2" : ""}`} />
           ))}

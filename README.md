@@ -173,9 +173,13 @@ node scripts/validar-datos.mjs
 - Número de **miembros inscritos** (no aparece en la Memoria 2025).
 - Confirmar si siguen vigentes los documentos anteriores a 2022 marcados con `notaVigencia`.
 
-## 7. Panel administrativo (etapa 1)
+## 7. Panel administrativo
 
-El panel vive en `/admin` dentro del mismo proyecto. Esta etapa incluye inicio de sesión, recuperación de contraseña, usuarios, roles y el dashboard. **El sitio público no cambia:** sigue leyendo los JSON de `src/data/` y funciona aunque el panel no esté configurado. Los módulos de contenido (noticias, calendario, galería, cursos, inscripciones, votaciones) se agregan en las siguientes etapas; sus tablas ya existen y el dashboard las cuenta.
+El panel vive en `/admin` dentro del mismo proyecto. Tiene dos partes:
+- **Etapa 1:** inicio de sesión, recuperación de contraseña, usuarios, roles y el dashboard.
+- **Etapa 2:** publicaciones, calendario y galería (sección 7.1).
+
+El sitio público sigue leyendo los JSON de `src/data/` y les **suma** lo que se publica desde el panel. Si el panel no está configurado o no responde, el sitio se ve igual que antes. Cursos, inscripciones y votaciones vendrán en próximas etapas: sus tablas ya existen y el dashboard las cuenta.
 
 ### Seguridad: tres capas
 
@@ -203,7 +207,7 @@ Otras medidas:
 
 1. **Crea el proyecto** en supabase.com con una cuenta gratuita (puede ser de Outlook). Elige la región más cercana, por ejemplo `East US`.
 2. **Aplica las migraciones** en orden. Hay dos formas:
-   - **SQL Editor de Supabase:** pega y ejecuta los tres archivos de `supabase/migrations/`, uno por uno.
+   - **SQL Editor de Supabase:** pega y ejecuta los archivos de `supabase/migrations/`, uno por uno y en el orden de su nombre. El de `estado_programado` va solo, antes del de `contenido`.
    - **CLI:** ejecuta `npx supabase login`, luego `npx supabase link --project-ref TU-PROYECTO` y por último `npx supabase db push`.
 3. **Configura Auth** en Supabase → Authentication:
    - **Sign In / Providers → Email:** desactiva «Allow new users to sign up». En la contraseña, pon mínimo 10 y exige minúsculas, mayúsculas y dígitos.
@@ -247,10 +251,44 @@ npm run dev                   # http://localhost:3000/admin
 
 - **Migraciones versionadas** en `supabase/migrations/`. No edites una migración ya aplicada: crea otra con `npx supabase migration new nombre`. Después ejecuta `npm run db:tipos` para regenerar `src/types/supabase.ts`.
 - `npm test`: pruebas unitarias de permisos, validación, destino seguro tras el login y bitácora.
-- `npm run test:db`: 42 pruebas pgTAP de RLS. Cada perfil intenta leer y modificar lo ajeno.
+- `npm run test:db`: 77 pruebas pgTAP de RLS y Storage. Cada perfil intenta leer y modificar lo ajeno, publicar sin aprobación o aprobar fotos sin la revisión de privacidad.
 - `npm run test:integracion`: pruebas contra la API real de Supabase local, con sesiones de cada rol y peticiones hechas a mano. Se niega a correr contra un servidor que no sea local.
 
 ### Decisiones para las próximas etapas
 
 - **Votaciones de campamentos:** quien vota no tendrá cuenta. Se registrará un voto por dispositivo con un identificador aleatorio en una cookie, más límites por red. No es infalible, y se dirá así en la página de votación.
-- **Migración de contenido:** un módulo a la vez (noticias → calendario → cursos → galería). `src/lib/data.ts` sigue siendo la única puerta del sitio público y cambia por dentro sin tocar las páginas.
+- **Cursos e inscripciones:** se migran con el mismo patrón que la etapa 2: datos del panel sumados a los JSON y caché con etiqueta.
+
+### 7.1 Publicaciones, calendario y galería (etapa 2)
+
+**Flujo de aprobación.** Los coordinadores y las organizaciones crean contenido de su espacio y lo envían a revisión. Solo el administrador nacional aprueba, rechaza (con un motivo que ve quien lo envió), archiva o programa.
+
+Estados de una publicación: Borrador, Pendiente de aprobación, Programada, Publicada, Rechazada y Archivada.
+- Una publicación aprobada con fecha futura queda **Programada** y aparece sola cuando llega su hora. Las fechas se ingresan en hora de El Salvador (UTC−6).
+- Lo publicado ya no lo edita el coordinador: debe pedírselo al nivel nacional.
+- El coordinador **sí puede cancelar** su evento publicado. Sigue visible como «Cancelado», con el motivo, y sin botón de inscripción.
+
+**Dónde aparece lo publicado:**
+- `/noticias` y su página `/noticias/[slug]`, más la portada y la página de la rama u organización.
+- Los eventos van en `/calendario` (vista de lista y de mes), la portada y la página de su rama.
+- Las fotos van en `/galeria`, la portada y la página de su rama. A `/galeria` se llega desde el pie de página, `/noticias`, la portada y cada rama; no se agregó al menú superior.
+
+**Texto enriquecido.** Es un Markdown reducido: títulos, negritas, cursivas, listas, citas y enlaces. Se convierte en elementos de React, nunca en HTML crudo. Solo se aceptan enlaces `https:`, `http:`, `mailto:` o internos (`/…`), así que un `javascript:` queda como texto.
+
+**Privacidad de las fotografías (menores de edad).** Ninguna foto se publica automáticamente.
+1. Al subirla, quien sube indica si aparecen menores identificables. Antes de guardarla, el servidor la **vuelve a codificar** en WebP de dos tamaños (1600 y 480 px) y **le quita los metadatos**: EXIF, GPS y modelo del teléfono.
+2. Queda **pendiente** en un depósito **privado** (`galeria-privada`). Solo la ve su espacio y el nivel nacional, con enlaces firmados que vencen en 10 minutos.
+3. El administrador la revisa con la lista de control de la política de protección. La base de datos **rechaza la aprobación** si falta la revisión, o si hay menores identificables sin autorización de las familias confirmada.
+4. Al aprobarla, el archivo pasa al depósito **público** (`galeria`). Si se retira o se rechaza, sale del depósito público **antes** de cambiar la base. Nadie puede escribir directamente en el depósito público.
+
+Los visitantes no pueden leer quién subió una foto ni sus datos de privacidad: los permisos se dan columna por columna.
+
+**Caché.** Las páginas públicas son estáticas y se renuevan cada 5 minutos (perfil `contenido` en `next.config.ts`).
+- Cada acción del panel invalida al momento la etiqueta que corresponde con `updateTag`: `publicaciones`, `eventos` o `galeria`.
+- Las páginas con parámetro (`/noticias/[slug]`, `/ramas/[id]`, `/apartados/[id]`, `/galeria/[id]`) usan `ensureStatic = "navigation"`. Así, la primera visita después de un cambio espera la versión nueva en vez de recibir una provisional.
+
+**Almacenamiento sin costo.**
+- El plan gratuito de Supabase incluye 1 GB de Storage. Cada foto ocupa unos 300 a 500 KB en sus dos tamaños, lo que da para 2000 fotos o más.
+- Las imágenes no pasan por el optimizador de Vercel, que tiene cuota en el plan Hobby: ya se guardan optimizadas y se sirven con `srcset`.
+- Desde el teléfono, el navegador reduce cada foto a 2400 px antes de subirla, para cuidar los datos móviles.
+- Los depósitos se crean con la migración `*_contenido.sql`, con un límite de 5 MB por archivo y solo WebP.

@@ -153,13 +153,35 @@ export function EstadoCuenta({ activo }: { activo: boolean }) {
     : <Pastilla tono="gris"><span aria-hidden="true" className="size-2 rounded-full bg-gris" />Desactivada</Pastilla>;
 }
 
+// Estados con los nombres que usa el equipo. Las publicaciones van en femenino, los eventos en masculino.
 export const ESTADOS_CONTENIDO = {
   borrador: { texto: "Borrador", tono: "gris" },
-  en_revision: { texto: "En revisión", tono: "naranja" },
+  en_revision: { texto: "Pendiente de aprobación", tono: "naranja" },
+  programado: { texto: "Programada", tono: "lavanda" },
+  publicado: { texto: "Publicada", tono: "verde" },
+  rechazado: { texto: "Rechazada", tono: "rojo" },
+  archivado: { texto: "Archivada", tono: "gris" },
+} as const;
+
+export const ESTADOS_EVENTO = {
+  ...ESTADOS_CONTENIDO,
+  programado: { texto: "Programado", tono: "lavanda" },
   publicado: { texto: "Publicado", tono: "verde" },
   rechazado: { texto: "Rechazado", tono: "rojo" },
   archivado: { texto: "Archivado", tono: "gris" },
 } as const;
+
+export const ESTADOS_FOTO = {
+  pendiente: { texto: "Por revisar", tono: "naranja" },
+  aprobada: { texto: "Publicada", tono: "verde" },
+  rechazada: { texto: "No aprobada", tono: "rojo" },
+} as const;
+
+export function EstadoPastilla({ estado, tipo = "publicacion" }:
+  { estado: keyof typeof ESTADOS_CONTENIDO; tipo?: "publicacion" | "evento" }) {
+  const e = (tipo === "evento" ? ESTADOS_EVENTO : ESTADOS_CONTENIDO)[estado];
+  return <Pastilla tono={e.tono}>{e.texto}</Pastilla>;
+}
 
 /** Iniciales para el avatar del perfil. */
 export const iniciales = (nombre: string) =>

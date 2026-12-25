@@ -49,6 +49,38 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"albumes": {
+                  Row: {
+                    "actualizado_en": string,"autor_id": string | null,"creado_en": string,"descripcion": string | null,"espacio_id": string,"evento_id": string | null,"fecha": string,"id": string,"titulo": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"autor_id"?: string | null,"creado_en"?: string,"descripcion"?: string | null,"espacio_id": string,"evento_id"?: string | null,"fecha": string,"id"?: string,"titulo": string
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"autor_id"?: string | null,"creado_en"?: string,"descripcion"?: string | null,"espacio_id"?: string,"evento_id"?: string | null,"fecha"?: string,"id"?: string,"titulo"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "albumes_autor_id_fkey"
+      columns: ["autor_id"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "albumes_espacio_id_fkey"
+      columns: ["espacio_id"]
+isOneToOne: false
+      referencedRelation: "espacios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "albumes_evento_id_fkey"
+      columns: ["evento_id"]
+isOneToOne: false
+      referencedRelation: "eventos"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"cursos": {
                   Row: {
                     "actualizado_en": string,"creado_en": string,"cupos": number | null,"descripcion": string | null,"espacio_id": string,"estado": Database["public"]['Enums']["estado_curso"],"id": string,"inicia_en": string | null,"inscripcion_url": string | null,"modalidad": string | null,"nombre": string,"termina_en": string | null
@@ -85,14 +117,14 @@ isOneToOne: false
                   ]
                 },"eventos": {
                   Row: {
-                    "actualizado_en": string,"autor_id": string | null,"creado_en": string,"descripcion": string | null,"espacio_id": string,"estado": Database["public"]['Enums']["estado_contenido"],"id": string,"inicia_en": string,"inscripcion_url": string | null,"lugar": string | null,"termina_en": string,"titulo": string
+                    "actualizado_en": string,"autor_id": string | null,"cancelado": boolean,"categoria": string,"creado_en": string,"cupos": number | null,"descripcion": string | null,"espacio_id": string,"estado": Database["public"]['Enums']["estado_contenido"],"hora_fin": string | null,"hora_inicio": string | null,"id": string,"imagen_id": string | null,"inicia_en": string,"inscripcion_detalle": string | null,"inscripcion_hasta": string | null,"inscripcion_url": string | null,"lugar": string | null,"motivo_cancelacion": string | null,"motivo_rechazo": string | null,"publicado_en": string | null,"requiere_inscripcion": boolean,"revisado_en": string | null,"revisado_por": string | null,"termina_en": string,"titulo": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"autor_id"?: string | null,"creado_en"?: string,"descripcion"?: string | null,"espacio_id": string,"estado"?: Database["public"]['Enums']["estado_contenido"],"id"?: string,"inicia_en": string,"inscripcion_url"?: string | null,"lugar"?: string | null,"termina_en": string,"titulo": string
+                    "actualizado_en"?: string,"autor_id"?: string | null,"cancelado"?: boolean,"categoria"?: string,"creado_en"?: string,"cupos"?: number | null,"descripcion"?: string | null,"espacio_id": string,"estado"?: Database["public"]['Enums']["estado_contenido"],"hora_fin"?: string | null,"hora_inicio"?: string | null,"id"?: string,"imagen_id"?: string | null,"inicia_en": string,"inscripcion_detalle"?: string | null,"inscripcion_hasta"?: string | null,"inscripcion_url"?: string | null,"lugar"?: string | null,"motivo_cancelacion"?: string | null,"motivo_rechazo"?: string | null,"publicado_en"?: string | null,"requiere_inscripcion"?: boolean,"revisado_en"?: string | null,"revisado_por"?: string | null,"termina_en": string,"titulo": string
                   }
                   Update: {
-                    "actualizado_en"?: string,"autor_id"?: string | null,"creado_en"?: string,"descripcion"?: string | null,"espacio_id"?: string,"estado"?: Database["public"]['Enums']["estado_contenido"],"id"?: string,"inicia_en"?: string,"inscripcion_url"?: string | null,"lugar"?: string | null,"termina_en"?: string,"titulo"?: string
+                    "actualizado_en"?: string,"autor_id"?: string | null,"cancelado"?: boolean,"categoria"?: string,"creado_en"?: string,"cupos"?: number | null,"descripcion"?: string | null,"espacio_id"?: string,"estado"?: Database["public"]['Enums']["estado_contenido"],"hora_fin"?: string | null,"hora_inicio"?: string | null,"id"?: string,"imagen_id"?: string | null,"inicia_en"?: string,"inscripcion_detalle"?: string | null,"inscripcion_hasta"?: string | null,"inscripcion_url"?: string | null,"lugar"?: string | null,"motivo_cancelacion"?: string | null,"motivo_rechazo"?: string | null,"publicado_en"?: string | null,"requiere_inscripcion"?: boolean,"revisado_en"?: string | null,"revisado_por"?: string | null,"termina_en"?: string,"titulo"?: string
                   }
                   Relationships: [
                     {
@@ -106,6 +138,56 @@ isOneToOne: false
       columns: ["espacio_id"]
 isOneToOne: false
       referencedRelation: "espacios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "eventos_imagen_id_fkey"
+      columns: ["imagen_id"]
+isOneToOne: false
+      referencedRelation: "fotos"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "eventos_revisado_por_fkey"
+      columns: ["revisado_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"fotos": {
+                  Row: {
+                    "actualizado_en": string,"album_id": string | null,"alto": number,"ancho": number,"bytes": number,"consentimiento_confirmado": boolean,"creado_en": string,"descripcion": string | null,"destacada": boolean,"espacio_id": string,"estado": Database["public"]['Enums']["estado_foto"],"id": string,"menores_identificables": boolean,"motivo_rechazo": string | null,"politica_revisada": boolean,"revisada_en": string | null,"revisada_por": string | null,"subida_por": string | null,"texto_alternativo": string,"titulo": string | null,"tomada_en": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "actualizado_en"?: string,"album_id"?: string | null,"alto": number,"ancho": number,"bytes": number,"consentimiento_confirmado"?: boolean,"creado_en"?: string,"descripcion"?: string | null,"destacada"?: boolean,"espacio_id": string,"estado"?: Database["public"]['Enums']["estado_foto"],"id"?: string,"menores_identificables"?: boolean,"motivo_rechazo"?: string | null,"politica_revisada"?: boolean,"revisada_en"?: string | null,"revisada_por"?: string | null,"subida_por"?: string | null,"texto_alternativo": string,"titulo"?: string | null,"tomada_en"?: string | null
+                  }
+                  Update: {
+                    "actualizado_en"?: string,"album_id"?: string | null,"alto"?: number,"ancho"?: number,"bytes"?: number,"consentimiento_confirmado"?: boolean,"creado_en"?: string,"descripcion"?: string | null,"destacada"?: boolean,"espacio_id"?: string,"estado"?: Database["public"]['Enums']["estado_foto"],"id"?: string,"menores_identificables"?: boolean,"motivo_rechazo"?: string | null,"politica_revisada"?: boolean,"revisada_en"?: string | null,"revisada_por"?: string | null,"subida_por"?: string | null,"texto_alternativo"?: string,"titulo"?: string | null,"tomada_en"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "fotos_album_id_fkey"
+      columns: ["album_id"]
+isOneToOne: false
+      referencedRelation: "albumes"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_espacio_id_fkey"
+      columns: ["espacio_id"]
+isOneToOne: false
+      referencedRelation: "espacios"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_revisada_por_fkey"
+      columns: ["revisada_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "fotos_subida_por_fkey"
+      columns: ["subida_por"]
+isOneToOne: false
+      referencedRelation: "perfiles"
       referencedColumns: ["id"]
     }
                   ]
@@ -163,14 +245,14 @@ isOneToOne: false
                   ]
                 },"publicaciones": {
                   Row: {
-                    "actualizado_en": string,"autor_id": string | null,"creado_en": string,"cuerpo": string | null,"espacio_id": string,"estado": Database["public"]['Enums']["estado_contenido"],"id": string,"motivo_rechazo": string | null,"publicado_en": string | null,"resumen": string | null,"revisado_por": string | null,"slug": string,"titulo": string
+                    "actualizado_en": string,"autor_id": string | null,"categoria": string,"creado_en": string,"cuerpo": string | null,"espacio_id": string,"estado": Database["public"]['Enums']["estado_contenido"],"id": string,"motivo_rechazo": string | null,"portada_id": string | null,"publicado_en": string | null,"resumen": string | null,"revisado_en": string | null,"revisado_por": string | null,"slug": string,"subtitulo": string | null,"titulo": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "actualizado_en"?: string,"autor_id"?: string | null,"creado_en"?: string,"cuerpo"?: string | null,"espacio_id": string,"estado"?: Database["public"]['Enums']["estado_contenido"],"id"?: string,"motivo_rechazo"?: string | null,"publicado_en"?: string | null,"resumen"?: string | null,"revisado_por"?: string | null,"slug": string,"titulo": string
+                    "actualizado_en"?: string,"autor_id"?: string | null,"categoria"?: string,"creado_en"?: string,"cuerpo"?: string | null,"espacio_id": string,"estado"?: Database["public"]['Enums']["estado_contenido"],"id"?: string,"motivo_rechazo"?: string | null,"portada_id"?: string | null,"publicado_en"?: string | null,"resumen"?: string | null,"revisado_en"?: string | null,"revisado_por"?: string | null,"slug": string,"subtitulo"?: string | null,"titulo": string
                   }
                   Update: {
-                    "actualizado_en"?: string,"autor_id"?: string | null,"creado_en"?: string,"cuerpo"?: string | null,"espacio_id"?: string,"estado"?: Database["public"]['Enums']["estado_contenido"],"id"?: string,"motivo_rechazo"?: string | null,"publicado_en"?: string | null,"resumen"?: string | null,"revisado_por"?: string | null,"slug"?: string,"titulo"?: string
+                    "actualizado_en"?: string,"autor_id"?: string | null,"categoria"?: string,"creado_en"?: string,"cuerpo"?: string | null,"espacio_id"?: string,"estado"?: Database["public"]['Enums']["estado_contenido"],"id"?: string,"motivo_rechazo"?: string | null,"portada_id"?: string | null,"publicado_en"?: string | null,"resumen"?: string | null,"revisado_en"?: string | null,"revisado_por"?: string | null,"slug"?: string,"subtitulo"?: string | null,"titulo"?: string
                   }
                   Relationships: [
                     {
@@ -186,6 +268,12 @@ isOneToOne: false
       referencedRelation: "espacios"
       referencedColumns: ["id"]
     },{
+      foreignKeyName: "publicaciones_portada_id_fkey"
+      columns: ["portada_id"]
+isOneToOne: false
+      referencedRelation: "fotos"
+      referencedColumns: ["id"]
+    },{
       foreignKeyName: "publicaciones_revisado_por_fkey"
       columns: ["revisado_por"]
 isOneToOne: false
@@ -199,10 +287,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "cancelar_evento":
+{ Args: { "evento": string,"motivo": string }; Returns: undefined
+                           }
           }
           Enums: {
-            "estado_contenido": "borrador"|"en_revision"|"publicado"|"rechazado"|"archivado","estado_curso": "proximamente"|"abierto"|"en_curso"|"finalizado","estado_inscripcion": "recibida"|"aceptada"|"en_espera"|"cancelada","rol_usuario": "admin_nacional"|"coordinador_rama"|"organizacion","tipo_espacio": "nacional"|"rama"|"organizacion"
+            "estado_contenido": "borrador"|"en_revision"|"programado"|"publicado"|"rechazado"|"archivado","estado_curso": "proximamente"|"abierto"|"en_curso"|"finalizado","estado_foto": "pendiente"|"aprobada"|"rechazada","estado_inscripcion": "recibida"|"aceptada"|"en_espera"|"cancelada","rol_usuario": "admin_nacional"|"coordinador_rama"|"organizacion","tipo_espacio": "nacional"|"rama"|"organizacion"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -322,7 +412,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "estado_contenido": ["borrador", "en_revision", "publicado", "rechazado", "archivado"],"estado_curso": ["proximamente", "abierto", "en_curso", "finalizado"],"estado_inscripcion": ["recibida", "aceptada", "en_espera", "cancelada"],"rol_usuario": ["admin_nacional", "coordinador_rama", "organizacion"],"tipo_espacio": ["nacional", "rama", "organizacion"]
+            "estado_contenido": ["borrador", "en_revision", "programado", "publicado", "rechazado", "archivado"],"estado_curso": ["proximamente", "abierto", "en_curso", "finalizado"],"estado_foto": ["pendiente", "aprobada", "rechazada"],"estado_inscripcion": ["recibida", "aceptada", "en_espera", "cancelada"],"rol_usuario": ["admin_nacional", "coordinador_rama", "organizacion"],"tipo_espacio": ["nacional", "rama", "organizacion"]
           }
         }
 } as const

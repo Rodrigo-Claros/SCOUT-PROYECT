@@ -16,22 +16,27 @@ export async function obtenerResumen(supabase: Cliente, perfil: Perfil) {
   const espacio = perfil.espacio_id;
   const hoy = hoySV();
 
-  const publicaciones = (estado: "publicado" | "en_revision") => {
-    const q = supabase.from("publicaciones").select("id", { count: "exact", head: true }).eq("estado", estado);
+  const ahora = new Date().toISOString();
+  const contar = (tabla: "publicaciones" | "eventos" | "fotos") => {
+    const q = supabase.from(tabla).select("id", { count: "exact", head: true });
     return esAdmin ? q : q.eq("espacio_id", espacio);
   };
+  // Publicadas = «publicado» o «programado» cuya hora ya llegó.
+  const publicadasQ = contar("publicaciones").or(`estado.eq.publicado,and(estado.eq.programado,publicado_en.lte.${ahora})`);
   const eventos = () => {
     const q = supabase.from("eventos").select("id, titulo, inicia_en, termina_en, lugar, estado, espacio:espacios(nombre)", { count: "exact" })
-      .gte("termina_en", hoy).neq("estado", "archivado").neq("estado", "rechazado")
+      .gte("termina_en", hoy).in("estado", ["publicado", "en_revision", "borrador"])
       .order("inicia_en").limit(5);
     return esAdmin ? q : q.eq("espacio_id", espacio);
   };
 
-  const [usuarios, activos, publicadas, pendientes, proximos, cursos, inscripciones, actividad] = await Promise.all([
+  const [usuarios, activos, publicadas, pendientes, eventosPendientes, fotosPendientes, proximos, cursos, inscripciones, actividad] = await Promise.all([
     esAdmin ? supabase.from("perfiles").select("id", { count: "exact", head: true }) : null,
     esAdmin ? supabase.from("perfiles").select("id", { count: "exact", head: true }).eq("activo", true) : null,
-    publicaciones("publicado"),
-    publicaciones("en_revision"),
+    publicadasQ,
+    contar("publicaciones").eq("estado", "en_revision"),
+    contar("eventos").eq("estado", "en_revision"),
+    contar("fotos").eq("estado", "pendiente"),
     eventos(),
     supabase.from("cursos").select("id, nombre, estado, inicia_en, modalidad", { count: "exact" })
       .in("estado", ["abierto", "en_curso"]).order("inicia_en", { nullsFirst: false }).limit(5),
@@ -42,7 +47,7 @@ export async function obtenerResumen(supabase: Cliente, perfil: Perfil) {
       .order("creado_en", { ascending: false }).limit(8),
   ]);
 
-  const respuestas = [usuarios, activos, publicadas, pendientes, proximos, cursos, inscripciones, actividad];
+  const respuestas = [usuarios, activos, publicadas, pendientes, eventosPendientes, fotosPendientes, proximos, cursos, inscripciones, actividad];
   const fallos = respuestas.filter((r) => r?.error);
   for (const f of fallos) console.error("Dashboard:", f?.error?.message);
 
@@ -52,7 +57,9 @@ export async function obtenerResumen(supabase: Cliente, perfil: Perfil) {
     usuarios: usuarios?.error ? null : usuarios?.count ?? null,
     usuariosActivos: activos?.error ? null : activos?.count ?? null,
     publicadas: publicadas.error ? null : publicadas.count ?? 0,
-    pendientes: pendientes.error ? null : pendientes.count ?? 0,
+    pendientes: pendientes.error || eventosPendientes.error || fotosPendientes.error ? null
+      : (pendientes.count ?? 0) + (eventosPendientes.count ?? 0) + (fotosPendientes.count ?? 0),
+    pendientesDetalle: { publicaciones: pendientes.count ?? 0, eventos: eventosPendientes.count ?? 0, fotos: fotosPendientes.count ?? 0 },
     eventos: { total: proximos.error ? null : proximos.count ?? 0, lista: proximos.data ?? [] },
     cursos: { total: cursos.error ? null : cursos.count ?? 0, lista: cursos.data ?? [] },
     inscripciones: { total: inscripciones.error ? null : inscripciones.count ?? 0, lista: inscripciones.data ?? [] },

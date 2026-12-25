@@ -10,6 +10,9 @@ async function Marco({ children }: { children: React.ReactNode }) {
   const { perfil } = await exigirSesion();
   const items: ItemNavegacion[] = [
     { titulo: "Panel", href: "/admin", icono: "panel" },
+    { titulo: "Publicaciones", href: "/admin/publicaciones", icono: "noticias" },
+    { titulo: "Calendario", href: "/admin/calendario", icono: "calendario" },
+    { titulo: "Galería", href: "/admin/galeria", icono: "foto" },
     ...(puedeVerModulo(perfil.rol, "usuarios") ? [{ titulo: "Usuarios", href: "/admin/usuarios", icono: "usuarios" } as const] : []),
     { titulo: "Mi cuenta", href: "/admin/cuenta", icono: "llave" },
   ];

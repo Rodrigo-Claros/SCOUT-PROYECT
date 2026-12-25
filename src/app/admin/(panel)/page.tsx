@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
-  Aviso, CabeceraPanel, ESTADOS_CONTENIDO, EstadoVacio, Panel, Pastilla, TarjetaEstadistica, fechaCorta, fechaHora,
+  Aviso, CabeceraPanel, EstadoPastilla, EstadoVacio, Panel, Pastilla, TarjetaEstadistica, fechaCorta, fechaHora,
 } from "@/components/admin/ui";
 import { describirActividad } from "@/lib/admin/actividad";
 import { obtenerResumen } from "@/lib/admin/resumen";
@@ -40,10 +40,11 @@ export default async function PaginaPanel({ searchParams }: PageProps<"/admin">)
             <TarjetaEstadistica titulo="Usuarios" valor={r.usuarios} icono="usuarios" href="/admin/usuarios"
               detalle={r.usuariosActivos === null ? undefined : `${r.usuariosActivos} con la cuenta activa`} />
           )}
-          <TarjetaEstadistica titulo="Publicaciones publicadas" valor={r.publicadas} icono="noticias" />
+          <TarjetaEstadistica titulo="Publicaciones publicadas" valor={r.publicadas} icono="noticias" href="/admin/publicaciones?estado=publicado" />
           <TarjetaEstadistica titulo="Pendientes de aprobación" valor={r.pendientes} icono="documento"
-            detalle={r.esAdmin ? "Esperan revisión del nivel nacional" : "Enviadas a revisión"} />
-          <TarjetaEstadistica titulo="Próximos eventos" valor={r.eventos.total} icono="calendario" />
+            href={r.esAdmin && r.pendientesDetalle.fotos > 0 && !r.pendientesDetalle.publicaciones ? "/admin/galeria/revision" : "/admin/publicaciones?estado=en_revision"}
+            detalle={`${r.pendientesDetalle.publicaciones} publicaciones · ${r.pendientesDetalle.eventos} eventos · ${r.pendientesDetalle.fotos} fotos`} />
+          <TarjetaEstadistica titulo="Próximos eventos" valor={r.eventos.total} icono="calendario" href="/admin/calendario" />
           <TarjetaEstadistica titulo="Cursos activos" valor={r.cursos.total} icono="cursos" detalle="Abiertos o en curso" />
           <TarjetaEstadistica titulo="Inscripciones" valor={r.inscripciones.total} icono="inscripcion"
             detalle={r.esAdmin ? "Recibidas en total" : "De los eventos de tu espacio"} />
@@ -67,7 +68,7 @@ export default async function PaginaPanel({ searchParams }: PageProps<"/admin">)
                       {e.espacio && ` · ${e.espacio.nombre}`}{e.lugar && ` · ${e.lugar}`}
                     </p>
                   </div>
-                  <Pastilla tono={ESTADOS_CONTENIDO[e.estado].tono}>{ESTADOS_CONTENIDO[e.estado].texto}</Pastilla>
+                  <EstadoPastilla estado={e.estado} tipo="evento" />
                 </li>
               ))}
             </ul>

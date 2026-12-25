@@ -26,6 +26,8 @@ const TRAZOS = {
   actividad: "M3 12h4l3-8 4 16 3-8h4",
   externo: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   mapa: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+  foto: "M4 7h3l2-3h6l2 3h3v13H4zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  escudo: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6zM9 12l2 2 4-4",
 } as const;
 
 export type NombreIcono = keyof typeof TRAZOS;
