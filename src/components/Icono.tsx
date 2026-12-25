@@ -18,6 +18,13 @@ const TRAZOS = {
   abajo: "M6 9l6 6 6-6",
   menu: "M4 7h16M4 12h16M4 17h16",
   cerrar: "M6 6l12 12M18 6L6 18",
+  // Panel administrativo
+  panel: "M3 3h8v10H3zM13 3h8v6h-8zM13 11h8v10h-8zM3 15h8v6H3z",
+  usuarios: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7M22 21a7 7 0 0 0-4-6.3",
+  llave: "M14 10a5 5 0 1 0-4 4.9V17h2v2h2v2h4v-4l-4.1-4.1A5 5 0 0 0 14 10zM8 8h.01",
+  salir: "M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10",
+  actividad: "M3 12h4l3-8 4 16 3-8h4",
+  externo: "M14 4h6v6M20 4l-9 9M18 14v6H4V6h6",
   mapa: "M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
 } as const;
 

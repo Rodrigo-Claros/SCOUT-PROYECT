@@ -139,7 +139,8 @@ function MenuGrupos({ item, cerrar }: { item: ItemMenu; cerrar: () => void }) {
             {item.hijos!.filter((h) => (h.grupo ?? item.titulo) === g).map((h) => (
               <li key={h.href}>
                 <Link href={h.href} onClick={cerrar}
-                  className="flex min-h-11 items-center rounded-sm px-2.5 text-base font-semibold hover:bg-scout-claro">
+                  className="flex min-h-11 items-center gap-2.5 rounded-sm px-2.5 text-base font-semibold hover:bg-scout-claro">
+                  {h.punto && <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: h.punto }} />}
                   {h.titulo}
                 </Link>
               </li>
@@ -194,7 +195,8 @@ function ItemMovil({ item, ruta, cerrar }: { item: ItemMenu; ruta?: string; cerr
           {item.hijos.map((h) => (
             <li key={h.href}>
               <Link href={h.href} onClick={cerrar}
-                className="flex min-h-11 items-center font-semibold text-scout underline underline-offset-4">
+                className="flex min-h-11 items-center gap-2.5 font-semibold text-scout underline underline-offset-4">
+                {h.punto && <span aria-hidden="true" className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: h.punto }} />}
                 {h.titulo}
               </Link>
             </li>

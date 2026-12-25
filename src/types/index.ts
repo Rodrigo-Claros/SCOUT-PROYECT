@@ -89,6 +89,25 @@ export interface Uniforme { fuente: string; ramas: Record<RamaId, UniformeRama>;
 /** Espacio para fotografía. src null = se muestra un marcador con la etiqueta. */
 export interface Foto { src: string | null; alt: string; etiqueta: string }
 
+// Apartados nacionales (redes y equipos de la Asociación), cada uno con sus colores.
+export interface TemaApartado { marca: string; acento: string; secundario: string; acentoTexto: string; sobreAcento: string; suave: string }
+export interface ColorMarca { nombre: string; hex: string; muestra: string; uso: string; contraste: string }
+interface BloqueApartado { antetitulo: string; titulo: string }
+export interface Apartado {
+  id: string; nombre: string; sigla: string; antetitulo: string; lema: string; resumen: string;
+  logo: Foto; tema: TemaApartado; etiquetas: string[];
+  instagram: { usuario: string; url: string; texto: string };
+  album: { url: string; texto: string };
+  fotos: { principal: Foto; secundaria: Foto; galeria: Foto[] };
+  quienes: BloqueApartado & { texto: string; antecedente: { titulo: string; texto: string }; pendiente: string };
+  iniciativas: BloqueApartado & { items: { cifra: string; titulo: string; texto: string }[]; nota: string };
+  galeria: BloqueApartado & { enlace: string };
+  identidad: BloqueApartado & { colores: ColorMarca[]; nota: string };
+  tarjeta: { boton: string };
+  llamado: { titulo: string; boton: string };
+  fuentes: string;
+}
+
 export type CategoriaDocumentoId =
   | "inscripciones" | "programa-jovenes" | "formacion-adultos" | "seguridad-y-salidas"
   | "uniforme-y-marca" | "reconocimientos" | "calendario" | "transparencia" | "planeacion"
@@ -113,7 +132,7 @@ export interface Estadisticas {
   adultosEnCursos: number; insigniasMaderaEntregadas: number; eventosNacionales: number;
   miembrosInscritos: number | null; nota?: string;
 }
-export interface ItemMenu { titulo: string; href: string; destacado?: boolean; hijos?: ItemMenu[]; grupo?: string }
+export interface ItemMenu { titulo: string; href: string; destacado?: boolean; hijos?: ItemMenu[]; grupo?: string; punto?: string }
 export interface RamaMenu { nombre: string; href: string; detalle: string; insignia: InsigniaId }
 export interface ResultadoBusqueda { tipo: string; titulo: string; detalle: string | null; href: string; externo: boolean }
 export interface Navegacion { principal: ItemMenu[]; llamadasAccion: { titulo: string; href: string }[] }

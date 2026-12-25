@@ -20,6 +20,7 @@ import navegacion from "@/data/navegacion.json";
 import certificados from "@/data/certificados.json";
 import uniforme from "@/data/uniforme.json";
 import fotos from "@/data/fotos.json";
+import apartados from "@/data/apartados.json";
 
 export const getOrganizacion = () => organizacion as T.Organizacion;
 export const getNavegacion = () => navegacion as T.Navegacion;
@@ -29,6 +30,8 @@ export const getProgramas = () => programas as T.Programa[];
 export const getCursos = () => [...(cursos as T.Curso[])].sort((a, b) => (a.nivel ?? 0) - (b.nivel ?? 0));
 export const getCertificados = () => certificados as T.Certificado[];
 export const getFoto = (id: keyof typeof fotos) => fotos[id] as T.Foto;
+export const getApartados = () => apartados as T.Apartado[];
+export const getApartado = (id: string) => getApartados().find((a) => a.id === id);
 export const getFaq = (categoria?: string) =>
   (faq as T.Pregunta[]).filter((p) => !categoria || p.categoria === categoria);
 

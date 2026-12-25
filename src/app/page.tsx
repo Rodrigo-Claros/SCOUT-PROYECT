@@ -3,11 +3,12 @@ import Biblioteca from "@/components/Biblioteca";
 import Certificados from "@/components/Certificados";
 import CursosDestacados from "@/components/CursosDestacados";
 import EventosDestacados from "@/components/EventosDestacados";
+import { TarjetaApartado } from "@/components/Apartado";
 import Foto from "@/components/Foto";
 import Icono, { CirculoIcono, type NombreIcono } from "@/components/Icono";
 import { Seccion, TarjetaRama } from "@/components/ui";
 import {
-  getCategoriasDocumentos, getCertificados, getCursos, getDocumentos, getEstadisticas, getFoto, getMenuRamas, getNoticias, getOrganizacion,
+  getApartados, getCategoriasDocumentos, getCertificados, getCursos, getDocumentos, getEstadisticas, getFoto, getMenuRamas, getNoticias, getOrganizacion,
 } from "@/lib/data";
 import { formatFecha, resumenLegible } from "@/lib/formato";
 import type { Noticia } from "@/types";
@@ -109,6 +110,16 @@ export default function Inicio() {
           </nav>
         </div>
       </section>
+
+      <Seccion id="apartados" fondo="lavanda" etiqueta="Apartados nacionales" titulo="Redes y equipos de la Asociación">
+        <ul className="grid gap-4 lg:grid-cols-[2fr_1fr] lg:gap-6">
+          {getApartados().map((a) => <li key={a.id} className="grid"><TarjetaApartado apartado={a} /></li>)}
+          <li className="flex flex-col justify-center rounded-lg border-2 border-dashed border-[#b3a6c8] p-6 sm:p-8">
+            <p className="titulo-bloque">Más apartados nacionales</p>
+            <p className="mt-2 text-gris">Se agregarán aquí con sus propios colores e información.</p>
+          </li>
+        </ul>
+      </Seccion>
 
       <Seccion id="ramas" etiqueta="Nuestras ramas" titulo="Un lugar para cada etapa" accion={{ texto: "Conoce todas las ramas", href: "/ramas" }}
         bajada="Una rama agrupa a las y los scouts según su rango de edad, con actividades y objetivos educativos propios.">

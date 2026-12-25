@@ -217,6 +217,11 @@
   }
 }
 
+/* Panel administrativo: el encabezado y el pie públicos no se muestran, ni siquiera mientras carga. */
+body:has([data-panel-admin]) [data-sitio-publico] {
+  display: none;
+}
+
 /* Leaflet: que el mapa no quede por encima del menú. */
 .leaflet-container {
   z-index: 0;

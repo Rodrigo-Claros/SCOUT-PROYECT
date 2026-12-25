@@ -1,0 +1,68 @@
+[
+  {
+    "id": "red-nacional-de-jovenes",
+    "nombre": "Red Nacional de Jóvenes",
+    "sigla": "RNDJ",
+    "antetitulo": "Apartado nacional · Juventud",
+    "lema": "De jóvenes para jóvenes",
+    "resumen": "La Red Nacional de Jóvenes reúne a jóvenes miembros de Scouts de El Salvador para impulsar la participación juvenil.",
+    "logo": { "src": null, "alt": "Logo de la Red Nacional de Jóvenes", "etiqueta": "Logo RNDJ" },
+    "tema": {
+      "marca": "#5A14A0",
+      "acento": "#F2660F",
+      "secundario": "#6C2478",
+      "acentoTexto": "#B84A08",
+      "sobreAcento": "#2A0B4A",
+      "suave": "#FBF4EE"
+    },
+    "etiquetas": ["Participación juvenil", "Miembros de Scouts de El Salvador", "De jóvenes para jóvenes"],
+    "instagram": { "usuario": "@rndj.sv", "url": "https://www.instagram.com/rndj.sv/", "texto": "Síguenos en Instagram" },
+    "album": { "url": "https://photos.app.goo.gl/Jt47bowkp6Vy2GgQ9", "texto": "Galería de fotos" },
+    "fotos": {
+      "principal": { "src": null, "alt": "Jóvenes de la Red Nacional de Jóvenes en una actividad", "etiqueta": "Foto real: jóvenes de la RNDJ en una actividad" },
+      "secundaria": { "src": null, "alt": "Participantes del Foro Nacional de Jóvenes", "etiqueta": "Foto real: Foro Nacional de Jóvenes" },
+      "galeria": [
+        { "src": null, "alt": "Plenaria del Foro Nacional de Jóvenes", "etiqueta": "Foro Nacional de Jóvenes" },
+        { "src": null, "alt": "Campamento Project Camp organizado por la Red", "etiqueta": "Project Camp" },
+        { "src": null, "alt": "Equipo interno de la RNDJ reunido", "etiqueta": "Equipo interno RNDJ" },
+        { "src": null, "alt": "Jóvenes scouts en una actividad de servicio", "etiqueta": "Servicio" },
+        { "src": null, "alt": "Jóvenes de la Red con su pañoleta naranja con borde morado", "etiqueta": "Pañoleta RNDJ" }
+      ]
+    },
+    "quienes": {
+      "antetitulo": "Quiénes somos",
+      "titulo": "La voz de la juventud scout",
+      "texto": "La Red Nacional de Jóvenes reúne a jóvenes miembros de Scouts de El Salvador para impulsar la participación juvenil, con un principio claro: proyectos y espacios hechos de jóvenes para jóvenes.",
+      "antecedente": {
+        "titulo": "Antecedente",
+        "texto": "Según la Memoria de Labores 2020–2021 de la Asociación, en ese periodo se realizó el Primer Foro Juvenil y se eligieron dos coordinadores para la Red Nacional Juvenil."
+      },
+      "pendiente": "Misión, objetivos y forma de participar: pendientes del equipo RNDJ"
+    },
+    "iniciativas": {
+      "antetitulo": "Iniciativas",
+      "titulo": "Lo que hace la Red",
+      "items": [
+        { "cifra": "5.º", "titulo": "Foro Nacional de Jóvenes", "texto": "Encuentro nacional de la juventud scout; va por su quinta edición (5FNJ)." },
+        { "cifra": "3.ª", "titulo": "Project Camp", "texto": "Campamento organizado por la Red; su tercera edición fue el 7 y 8 de noviembre." },
+        { "cifra": "26–27", "titulo": "Equipo interno RNDJ", "texto": "Postulaciones para integrar el equipo interno en el periodo 2026–2027." }
+      ],
+      "nota": "Información tomada de las historias destacadas de @rndj.sv. Fechas, sedes y requisitos los publicará el equipo RNDJ."
+    },
+    "galeria": { "antetitulo": "Galería", "titulo": "La Red en acción", "enlace": "Ver el álbum completo" },
+    "identidad": {
+      "antetitulo": "Identidad visual",
+      "titulo": "Colores de la RNDJ",
+      "colores": [
+        { "nombre": "Morado RNDJ", "hex": "#5A14A0", "muestra": "#FFFFFF", "uso": "Fondo de marca y encabezados.", "contraste": "Texto blanco: 10,3:1 (cumple AA)." },
+        { "nombre": "Naranja RNDJ", "hex": "#F2660F", "muestra": "#2A0B4A", "uso": "Acentos, botones y detalles.", "contraste": "Texto #2A0B4A encima: 5,4:1 (AA). Sobre morado: 3,3:1, solo texto de 24 px o más en negrita. Nunca texto blanco encima (3,1:1)." },
+        { "nombre": "Ciruela", "hex": "#6C2478", "muestra": "#FFFFFF", "uso": "Titulares secundarios.", "contraste": "Sobre blanco: 9,7:1 (cumple AA)." },
+        { "nombre": "Naranja para texto", "hex": "#B84A08", "muestra": "#FFFFFF", "uso": "Texto pequeño en naranja.", "contraste": "Sobre blanco: 5,2:1; sobre #FBF4EE: 4,8:1 (cumple AA)." }
+      ],
+      "nota": "Pañoleta RNDJ: naranja con borde morado. Confirmar los valores oficiales con el equipo."
+    },
+    "tarjeta": { "boton": "Conoce la Red" },
+    "llamado": { "titulo": "¿Eres joven scout? Súmate a la Red", "boton": "Escríbenos en Instagram" },
+    "fuentes": "Perfil de Instagram @rndj.sv y Memoria de Labores 2020–2021 de la Asociación de Scouts de El Salvador."
+  }
+]

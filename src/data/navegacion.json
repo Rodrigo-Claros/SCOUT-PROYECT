@@ -38,6 +38,12 @@
           "titulo": "Espacio seguro",
           "href": "/espacio-seguro",
           "grupo": "Nuestra propuesta"
+        },
+        {
+          "titulo": "Red Nacional de Jóvenes",
+          "href": "/apartados/red-nacional-de-jovenes",
+          "grupo": "Nuestra propuesta",
+          "punto": "#F2660F"
         }
       ]
     },

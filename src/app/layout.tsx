@@ -5,6 +5,7 @@ import "./globals.css";
 import BarraInferior from "@/components/BarraInferior";
 import Encabezado, { EncabezadoConRuta } from "@/components/Encabezado";
 import PiePagina from "@/components/PiePagina";
+import SoloSitioPublico from "@/components/SoloSitioPublico";
 import { getMenuRamas, getNavegacion, getOrganizacion } from "@/lib/data";
 
 // Variable con eje de ancho: los títulos usan 106–118 %.
@@ -29,14 +30,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-sm focus:bg-white focus:px-4 focus:py-3 focus:font-bold focus:text-scout">
           Saltar al contenido
         </a>
-        <Suspense fallback={<Encabezado {...menu} />}>
-          <EncabezadoConRuta {...menu} />
-        </Suspense>
+        <div data-sitio-publico className="contents">
+          <Suspense fallback={<Encabezado {...menu} />}>
+            <SoloSitioPublico><EncabezadoConRuta {...menu} /></SoloSitioPublico>
+          </Suspense>
+        </div>
         <main id="contenido" className="flex-1">{children}</main>
-        <PiePagina organizacion={org} navegacion={menu.navegacion} />
-        <Suspense>
-          <BarraInferior />
-        </Suspense>
+        <div data-sitio-publico className="contents">
+          <Suspense fallback={<PiePagina organizacion={org} navegacion={menu.navegacion} />}>
+            <SoloSitioPublico><PiePagina organizacion={org} navegacion={menu.navegacion} /></SoloSitioPublico>
+          </Suspense>
+          <Suspense>
+            <SoloSitioPublico><BarraInferior /></SoloSitioPublico>
+          </Suspense>
+        </div>
       </body>
     </html>
   );
